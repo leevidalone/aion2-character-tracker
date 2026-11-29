@@ -4,6 +4,20 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-11-29 (Pop-up animation)
+-----------------------------
+- Character list: the arrow beside each name is now a pencil (edit)
+  button. The pop-up it opens fades and scales in and out smoothly. Inside
+  the pop-up the same button is a close (x) button.
+
+2026-11-29 (Equal sizing)
+-------------------------
+- Party Planner: every slot is now the same height whether it holds a
+  player or is empty, so Party 1 and Party 2 (and the bench) always line
+  up, no matter how many players each has.
+- Cards that sit side by side (character list, skill cards) stretch to the
+  same height within a row.
+
 2026-11-29 (Smooth dropdowns)
 -----------------------------
 - Dropdowns now open and close smoothly instead of snapping: Backup &
