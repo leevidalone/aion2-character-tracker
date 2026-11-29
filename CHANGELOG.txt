@@ -4,6 +4,22 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-11-29 (Charged runs)
+-------------------------
+- Collapsed character card: a blue +1 button next to the Nightmare and
+  Ascension buttons adds 1 charged run to that count (the blue (+N) shown
+  after the number). Nightmare stops at 14 charged runs and Ascension at
+  30, the same limits as the Extra buttons. The Extra buttons in the full
+  card are now blue too, to match.
+
+2026-11-29 (Archived)
+---------------------
+- New small Archived button next to the day / night switch at the bottom
+  of the sidebar. It opens an Archived page holding the Pet Tracker, Cleric
+  and Templar pages, which are no longer in the main sidebar or on the
+  Class Information page (Class Information now lists Ranger only). The
+  archived pages still work and keep all their saved data.
+
 2026-11-29 (Delete confirm)
 ---------------------------
 - Deleting a character now asks first: pressing the bin turns the button

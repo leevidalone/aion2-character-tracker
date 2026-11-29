@@ -490,6 +490,11 @@ details[open]::details-content{block-size:auto}
 .delq button:first-child{border-radius:10px 0 0 10px;border-right-width:0}
 .delq button:last-child{border-radius:0 10px 10px 0}
 .trashrow .delq{margin-left:0}
+.sidefoot{justify-content:flex-end;gap:10px}
+.archb{font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:999px;background:transparent;color:var(--mu)!important;border:1px solid var(--bd);text-decoration:none!important;white-space:nowrap;transition:color .12s,border-color .12s,background .12s}
+.archb:hover{color:var(--ac)!important;border-color:var(--ac)}
+.archb[aria-current="page"]{color:var(--tx)!important;border-color:var(--ac);background:var(--bg)}
+button[data-a="adj"][data-k="nmb"][data-d="1"],button[data-a="adj"][data-k="ascb"][data-d="1"]{--hc:#2f8fff}
 /*SKIN-END*/
 </style>
 </head>
@@ -499,10 +504,9 @@ details[open]::details-content{block-size:auto}
   <div class="sidehd">Daveeb's Aion 2 Stuff</div>
   <div class="sidelbl">Pages</div>
   <a href="#char" class="pgl" data-pg="char">Character Tracker</a>
-  <a href="#pet" class="pgl" data-pg="pet">Pet Tracker</a>
   <a href="#party" class="pgl" data-pg="party">Party Planner</a>
-  <div class="pggrp"><a href="#cls" class="pgl pgfold" id="clstg" data-pg="cls" aria-expanded="true" aria-controls="clssub" title="Click to collapse / expand">Class Information<span class="chev" aria-hidden="true">▾</span></a><div id="clssub"><a href="#cls-ranger" class="pgl pgsub" data-pg="cls-ranger">Ranger</a><a href="#cls-cleric" class="pgl pgsub" data-pg="cls-cleric">Cleric</a><a href="#cls-templar" class="pgl pgsub" data-pg="cls-templar">Templar</a></div></div>
-  <div class="sidefoot"><button type="button" class="clb" id="clbtn">Changelog</button><button type="button" class="thm" id="thm" role="switch" aria-label="Dark mode" title="Toggle light / dark mode"><span class="k"><svg class="su" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="mo" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button></div>
+  <div class="pggrp"><a href="#cls" class="pgl pgfold" id="clstg" data-pg="cls" aria-expanded="true" aria-controls="clssub" title="Click to collapse / expand">Class Information<span class="chev" aria-hidden="true">▾</span></a><div id="clssub"><a href="#cls-ranger" class="pgl pgsub" data-pg="cls-ranger">Ranger</a></div></div>
+  <div class="sidefoot"><button type="button" class="clb" id="clbtn">Changelog</button><a href="#arch" class="pgj archb" id="archb" data-pg="arch" title="Archived pages">Archived</a><button type="button" class="thm" id="thm" role="switch" aria-label="Dark mode" title="Toggle light / dark mode"><span class="k"><svg class="su" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="mo" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button></div>
 </nav>
 <div class="pages">
 <dialog id="chdlg" aria-label="Character details"><button type="button" class="g chx" id="chx" title="Close" aria-label="Close">✕</button><div id="chbody"></div></dialog>
@@ -538,12 +542,17 @@ details[open]::details-content{block-size:auto}
   <div class="top"><h1>Class Information</h1></div>
   <p class="sub">Guides and reference information for each class. Pick a class to open its page.</p>
   <div class="card"><div class="row" style="justify-content:space-between;gap:12px"><span class="name hd" style="flex:0 1 auto"><span id="clsrow-ranger"></span>Ranger</span><a href="#cls-ranger" class="pgj g" data-pg="cls-ranger" style="text-decoration:none;padding:8px 14px;border-radius:8px;color:var(--ac);border:1px solid var(--ac)">Open</a></div></div>
+</main>
+<main id="pg-arch" hidden>
+  <div class="top"><h1>Archived</h1></div>
+  <p class="sub">Pages that are no longer relevant. They still work and keep their saved data.</p>
+  <div class="card"><div class="row" style="justify-content:space-between;gap:12px"><span class="name hd" style="flex:0 1 auto">Pet Tracker</span><a href="#pet" class="pgj g" data-pg="pet" style="text-decoration:none;padding:8px 14px;border-radius:8px;color:var(--ac);border:1px solid var(--ac)">Open</a></div></div>
   <div class="card"><div class="row" style="justify-content:space-between;gap:12px"><span class="name hd" style="flex:0 1 auto"><span id="clsrow-cleric"></span>Cleric</span><a href="#cls-cleric" class="pgj g" data-pg="cls-cleric" style="text-decoration:none;padding:8px 14px;border-radius:8px;color:var(--ac);border:1px solid var(--ac)">Open</a></div></div>
   <div class="card"><div class="row" style="justify-content:space-between;gap:12px"><span class="name hd" style="flex:0 1 auto"><span id="clsrow-templar"></span>Templar</span><a href="#cls-templar" class="pgj g" data-pg="cls-templar" style="text-decoration:none;padding:8px 14px;border-radius:8px;color:var(--ac);border:1px solid var(--ac)">Open</a></div></div>
 </main>
 <main id="pg-cls-cleric" hidden>
   <div class="top"><h1><span id="clshd-cleric"></span>Cleric</h1></div>
-  <p class="sub"><a href="#cls" class="pgj" data-pg="cls" style="color:var(--ac)">Class Information</a> &rsaquo; Cleric</p>
+  <p class="sub"><a href="#arch" class="pgj" data-pg="arch" style="color:var(--ac)">Archived</a> &rsaquo; Cleric</p>
   <h2 class="sech sep">Equipment</h2>
   <div class="card eqcard" data-eqk="-cleric"><div class="grow"><b>Weapon</b><div class="chips"><span class="chip" tabindex="0" data-tip="Chance to obtain: 2%">DMG Boost</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 4%">Wep DMG Boost</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 4%">Combat Speed</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 6%">Might</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 7%">Attack</span><span class="chipx" tabindex="0" data-tip="Chance to obtain: 6%">Multi-Hit Chance</span></div></div>
 <div class="grow"><b>Guard</b><div class="chips"><span class="chip" tabindex="0" data-tip="Chance to obtain: 2%">DMG Boost</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 4%">Wep DMG Boost</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 4%">Combat Speed</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 6%">Might</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 7%">Attack</span><span class="chipx" tabindex="0" data-tip="Chance to obtain: 6%">Multi-Hit Chance</span></div></div>
@@ -664,7 +673,7 @@ details[open]::details-content{block-size:auto}
 </main>
 <main id="pg-cls-templar" hidden>
   <div class="top"><h1><span id="clshd-templar"></span>Templar</h1></div>
-  <p class="sub"><a href="#cls" class="pgj" data-pg="cls" style="color:var(--ac)">Class Information</a> &rsaquo; Templar</p>
+  <p class="sub"><a href="#arch" class="pgj" data-pg="arch" style="color:var(--ac)">Archived</a> &rsaquo; Templar</p>
   <h2 class="sech sep">Equipment</h2>
   <div class="card eqcard" data-eqk="-templar"><div class="grow"><b>Weapon</b><div class="chips"><span class="chip" tabindex="0" data-tip="Chance to obtain: 2%">DMG Boost</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 4%">Wep DMG Boost</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 4%">Combat Speed</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 6%">Might</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 7%">Attack</span><span class="chipx" tabindex="0" data-tip="Chance to obtain: 6%">Multi-Hit Chance</span></div></div>
 <div class="grow"><b>Guard</b><div class="chips"><span class="chip" tabindex="0" data-tip="Chance to obtain: 2%">DMG Boost</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 4%">Wep DMG Boost</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 4%">Combat Speed</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 6%">Might</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 7%">Attack</span><span class="chipx" tabindex="0" data-tip="Chance to obtain: 6%">Multi-Hit Chance</span></div></div>
@@ -912,6 +921,7 @@ details[open]::details-content{block-size:auto}
 </main>
 <main id="pg-pet" hidden>
   <div class="top"><h1>Pet Tracker</h1></div>
+  <p class="sub"><a href="#arch" class="pgj" data-pg="arch" style="color:var(--ac)">Archived</a> &rsaquo; Pet Tracker</p>
   <p class="sub">Tick a pet once you have it to hide it from the list. Your ticks are saved in this browser. Searching still finds pets you have hidden.</p>
   <div class="card">
     <div class="ptools">
@@ -988,7 +998,7 @@ function mini(c,r,now){
   const sp=(m,l)=>`<div class="eg"><span>${l}</span>${[40,80].map(x=>`<button data-a="espend" data-n="${x}" data-m="${m}" ${r.cur+(c.eb||0)>=x?"":"disabled"}>${x}</button>`).join("")}</div>`;
   const energy=`<div><small>Energy</small><b>${r.cur}/${ecap(c)}${bl(c.eb)}</b><div class="cv ebr">${[10,40].map(x=>`<button data-a="eplus" data-n="${x}" title="Add ${x} Charged Energy" ${(c.eb||0)<2000?"":"disabled"}>+${x}</button>`).join("")}</div></div>`;
   const trash=delBtn(c);
-  return `<div class="mini">${energy}${cell("Nightmare",`${n.cur}/14${bl(c.nmb)}`,`<button data-a="adj" data-k="nm" data-d="-1" ${n.cur+(c.nmb||0)>0?"":"disabled"}>-1</button><button data-a="adj" data-k="nm" data-d="1" ${n.cur<14?"":"disabled"}>+1</button>`)}${cell("Ascension",`${a.left}/3${bl(c.ascb)}`,`<button data-a="adj" data-k="asc" data-d="-1" ${a.left+(c.ascb||0)>0?"":"disabled"}>-1</button><button data-a="adj" data-k="asc" data-d="1" ${a.left<3?"":"disabled"}>+1</button>`)}${cell("Odyle Morph",`${4-crUsed(c,now)}/4`,`<button data-a="adj" data-k="cr" data-d="-1" ${crUsed(c,now)<4?"":"disabled"}>-1</button><button data-a="adj" data-k="cr" data-d="1" ${crUsed(c,now)>0?"":"disabled"}>+1</button>`)}${mem?cell("Shop Purchases <span class='info sm tl' tabindex='0' role='note' aria-label='Information'>i<span class='tip'>Membership is required to buy these. They are only sold by the Windbreeze Merchants.</span></span>",`${4-shUsed(c,now)}/4`,`<button data-a="adj" data-k="sh" data-d="-1" ${shUsed(c,now)<4?"":"disabled"}>-1</button><button data-a="adj" data-k="sh" data-d="1" ${shUsed(c,now)>0?"":"disabled"}>+1</button>`):""}<div class="kt"><div><small>Est. Kina <span class="info sm" tabindex="0" role="note" aria-label="Information">i<span class="tip">Estimate from your current energy only (plus any Odyle Morph and shop purchases left), with 100,000 Kina taken off for each shop purchase left. Energy that recharges later is not included.</span></span></small><b>${inf?`${(inf.est/1e6).toFixed(1)}M`:"&ndash;"}</b></div></div><div class="mft">${sp("xc","Expedition")}${sp("tc","Transcendence")}${trash}</div></div>`;
+  return `<div class="mini">${energy}${cell("Nightmare",`${n.cur}/14${bl(c.nmb)}`,`<button data-a="adj" data-k="nm" data-d="-1" ${n.cur+(c.nmb||0)>0?"":"disabled"}>-1</button><button data-a="adj" data-k="nm" data-d="1" ${n.cur<14?"":"disabled"}>+1</button><button data-a="adj" data-k="nmb" data-d="1" title="Add 1 charged run" aria-label="Add 1 charged Nightmare run" ${(c.nmb||0)<14?"":"disabled"}>+1</button>`)}${cell("Ascension",`${a.left}/3${bl(c.ascb)}`,`<button data-a="adj" data-k="asc" data-d="-1" ${a.left+(c.ascb||0)>0?"":"disabled"}>-1</button><button data-a="adj" data-k="asc" data-d="1" ${a.left<3?"":"disabled"}>+1</button><button data-a="adj" data-k="ascb" data-d="1" title="Add 1 charged run" aria-label="Add 1 charged Ascension run" ${(c.ascb||0)<30?"":"disabled"}>+1</button>`)}${cell("Odyle Morph",`${4-crUsed(c,now)}/4`,`<button data-a="adj" data-k="cr" data-d="-1" ${crUsed(c,now)<4?"":"disabled"}>-1</button><button data-a="adj" data-k="cr" data-d="1" ${crUsed(c,now)>0?"":"disabled"}>+1</button>`)}${mem?cell("Shop Purchases <span class='info sm tl' tabindex='0' role='note' aria-label='Information'>i<span class='tip'>Membership is required to buy these. They are only sold by the Windbreeze Merchants.</span></span>",`${4-shUsed(c,now)}/4`,`<button data-a="adj" data-k="sh" data-d="-1" ${shUsed(c,now)<4?"":"disabled"}>-1</button><button data-a="adj" data-k="sh" data-d="1" ${shUsed(c,now)>0?"":"disabled"}>+1</button>`):""}<div class="kt"><div><small>Est. Kina <span class="info sm" tabindex="0" role="note" aria-label="Information">i<span class="tip">Estimate from your current energy only (plus any Odyle Morph and shop purchases left), with 100,000 Kina taken off for each shop purchase left. Energy that recharges later is not included.</span></span></small><b>${inf?`${(inf.est/1e6).toFixed(1)}M`:"&ndash;"}</b></div></div><div class="mft">${sp("xc","Expedition")}${sp("tc","Transcendence")}${trash}</div></div>`;
 }
 const SKEY=KEY+"-srv";
 let srv={cu:0,cat:0,su:0,sat:0,du:0,dat:0,db:0,xc:0,xcat:0,tc:0,tcat:0};
@@ -1473,16 +1483,17 @@ $("ppsgo").onclick=find;
 $("ppsn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();find()}});
  save();render();if(MOVED){$("ppmsg").textContent=MOVED+" player"+(MOVED===1?"":"s")+" from Parties 3\u20134 moved to the bench";setTimeout(()=>$("ppmsg").textContent="",8000)}
 })();
-(function(){const PG={char:["pg-char","Aion 2 Character Tracker"],pet:["pg-pet","Pet Tracker"],party:["pg-party","Party Planner"],cls:["pg-cls","Class Information"],"cls-cleric":["pg-cls-cleric","Cleric - Class Information"],"cls-templar":["pg-cls-templar","Templar - Class Information"],"cls-ranger":["pg-cls-ranger","Ranger - Class Information"]};
+(function(){const PG={char:["pg-char","Aion 2 Character Tracker"],pet:["pg-pet","Pet Tracker"],party:["pg-party","Party Planner"],arch:["pg-arch","Archived"],cls:["pg-cls","Class Information"],"cls-cleric":["pg-cls-cleric","Cleric - Class Information"],"cls-templar":["pg-cls-templar","Templar - Class Information"],"cls-ranger":["pg-cls-ranger","Ranger - Class Information"]};
   function show(n){if(!PG[n])n="char";
     for(const k in PG)document.getElementById(PG[k][0]).hidden=k!==n;
     document.querySelectorAll(".pgl").forEach(a=>{if(a.dataset.pg===n)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-    setCls(n.indexOf("cls")===0);
+    document.querySelectorAll(".archb").forEach(a=>{if(["arch","pet","cls-cleric","cls-templar"].indexOf(n)>=0)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    setCls(n==="cls"||n==="cls-ranger");
     document.title=PG[n][1];try{localStorage.setItem(KEY+"-page",n)}catch(e){}}
   let start="char";try{start=localStorage.getItem(KEY+"-page")||"char"}catch(e){}
   const h=location.hash.replace("#","");if(PG[h])start=h;
   show(start);
-  document.querySelectorAll(".pgl,.pgj").forEach(a=>a.addEventListener("click",ev=>{ev.preventDefault();const wasCls=a.id==="clstg"&&[...document.querySelectorAll('main[id^="pg-cls"]')].some(m=>!m.hidden);const wasOpen=!document.getElementById("clssub").hidden;show(a.dataset.pg);if(wasCls)setCls(!wasOpen);try{history.replaceState(null,"","#"+a.dataset.pg)}catch(e){}window.scrollTo(0,0)}));
+  document.querySelectorAll(".pgl,.pgj").forEach(a=>a.addEventListener("click",ev=>{ev.preventDefault();const wasCls=a.id==="clstg"&&["pg-cls","pg-cls-ranger"].some(id=>!document.getElementById(id).hidden);const wasOpen=!document.getElementById("clssub").hidden;show(a.dataset.pg);if(wasCls)setCls(!wasOpen);try{history.replaceState(null,"","#"+a.dataset.pg)}catch(e){}window.scrollTo(0,0)}));
   window.addEventListener("hashchange",()=>{const x=location.hash.replace("#","");if(PG[x])show(x)});
 })();
 document.getElementById("memsw").onclick=()=>{mem=mem?0:1;try{localStorage.setItem(KEY+"-mem",String(mem))}catch(e){}render()};
