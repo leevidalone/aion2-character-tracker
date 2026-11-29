@@ -456,6 +456,14 @@ a:not(.pgl):not(.pgj){color:var(--ac);text-underline-offset:3px;text-decoration-
 /* press feedback */
 button{transition:background .15s,color .15s,border-color .15s,transform .08s ease-out}
 button:active:not(:disabled){transform:scale(.97)}
+/* smooth accordions: height:auto can be animated with interpolate-size (browsers without it just snap, as before) */
+:root{interpolate-size:allow-keywords}
+details::details-content{block-size:0;overflow:clip;overflow-clip-margin:6px;transition:block-size .28s cubic-bezier(.2,.7,.2,1),content-visibility .28s allow-discrete}
+details[open]::details-content{block-size:auto}
+#clssub{overflow:clip;overflow-clip-margin:6px;transition:block-size .28s cubic-bezier(.2,.7,.2,1),opacity .2s,content-visibility .28s allow-discrete}
+#clssub[hidden]{display:block;block-size:0;opacity:0;content-visibility:hidden}
+#addcard .grid2{overflow:clip;overflow-clip-margin:6px;transition:block-size .28s cubic-bezier(.2,.7,.2,1),opacity .2s,margin .28s,content-visibility .28s allow-discrete}
+#addcard.closed .grid2{display:grid;block-size:0;opacity:0;margin-top:0;margin-bottom:0;content-visibility:hidden}
 /*SKIN-END*/
 </style>
 </head>

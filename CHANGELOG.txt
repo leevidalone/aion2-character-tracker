@@ -4,6 +4,13 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-11-29 (Smooth dropdowns)
+-----------------------------
+- Dropdowns now open and close smoothly instead of snapping: Backup &
+  transfer, Settings inside a character, the Class Information list in the
+  sidebar, and the Add a Character card. (Browsers that don't support it
+  yet just snap as before.)
+
 2026-11-29 (Character pop-up)
 -----------------------------
 - Character list: each character now shows as a compact card. The arrow
