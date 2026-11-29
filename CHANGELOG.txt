@@ -4,6 +4,18 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-11-29 (Character pop-up)
+-----------------------------
+- Character list: each character now shows as a compact card. The arrow
+  beside the name opens the full card (energy, trackers, income,
+  Settings) as a pop-up instead of expanding in the list, so you no
+  longer scroll down the page to make changes. The arrow, Close-by-Esc or
+  clicking outside close it. Everything inside works as before.
+- Collapse all / Expand all removed (the list is always compact now).
+- Subtitle and timers at the top of the Character Tracker use the full
+  page width again.
+- Buttons shrink very slightly (to 97%) while pressed.
+
 2026-11-29 (UI refresh)
 -----------------------
 - New look on every page, light and dark: deep navy surfaces, refined
