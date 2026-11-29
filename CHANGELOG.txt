@@ -15,7 +15,7 @@ Updating the site never resets anyone's saved characters.
 2026-11-29 (Pop-up animation)
 -----------------------------
 - Character list: the arrow beside each name is now a pencil (edit)
-  button. The pop-up it opens fades and scales in and out smoothly. Inside
+  button, the same size as the class icon. The pop-up it opens fades and scales in and out smoothly. Inside
   the pop-up it is a close (x) button in the top-right corner that stays
   in place while you scroll the card.
 
