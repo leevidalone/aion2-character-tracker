@@ -12,6 +12,33 @@ Updating the site never resets anyone's saved characters.
   30, the same limits as the Extra buttons. The Extra buttons in the full
   card are now blue too, to match.
 
+2026-11-30 (Unused skills)
+--------------------------
+- Ranger > Skill Specialties: new "Unused skills" card with Explosion
+  Trap, Suppressing Arrow and Arrow Scattershot. Explosion Trap and
+  Suppressing Arrow moved out of the Level 12 card. The card shows no
+  Specialties heading or numbers. From 1440px wide the four cards sit on one row (slightly tighter inside); on narrower
+  screens the Unused skills card drops to a second row.
+
+2026-11-30 (Arcana Card Stat)
+-----------------------------
+- Arcana cards (Ranger, Cleric, Templar): the yellow Card Stat title
+  (for example "Death [Triniel] +25") now sits on its own line above the
+  two stat pills, so the pills stay side by side instead of the second
+  one dropping to another row (it did on the Compass of Magic at about
+  1316-1400px wide). The pills are slightly smaller on the narrow ranges
+  where they would not fit (phones, about 960-1060px and 1316-1420px).
+
+2026-11-30 (Manual keyboard and Genus spacing)
+----------------------------------------------
+- Ranger > Keyboard Setup (Manual Buff): keys 3 and 4 now hold
+  Suppressing Arrow and Explosion Trap, and keys Q and E hold Deadshot
+  and Marking Shot, the same as the Auto buff keyboard (they were the
+  other way round).
+- Ranger > Genus Insight: more space between the Slot label and the stat
+  text. The one-row layout now starts at 1290px wide instead of 1260px so
+  the stat names still fit on one line.
+
 2026-11-30 (Ranger equipment lines)
 -----------------------------------
 - Ranger > Equipment lines now match the "Welcome to Endgame" +20 build
