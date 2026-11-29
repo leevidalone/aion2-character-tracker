@@ -12,6 +12,13 @@ Updating the site never resets anyone's saved characters.
   30, the same limits as the Extra buttons. The Extra buttons in the full
   card are now blue too, to match.
 
+2026-11-29 (Archived link moved)
+--------------------------------
+- The Archived link now sits quietly under "Created by daveeb" at the
+  bottom of the Character Tracker page instead of beside the day / night
+  switch, and the day / night switch sits closer to the left edge of the
+  sidebar.
+
 2026-11-29 (Archived)
 ---------------------
 - New small Archived button next to the day / night switch at the bottom
