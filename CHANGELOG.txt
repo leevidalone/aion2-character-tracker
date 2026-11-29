@@ -4,6 +4,19 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-11-29 (Delete confirm)
+---------------------------
+- Deleting a character now asks first: pressing the bin turns the button
+  into a split Confirm / Cancel button (list and pop-up). Cancel, pressing
+  anything else, or waiting 6 seconds puts the bin back. Nothing is
+  deleted until Confirm is pressed.
+
+2026-11-29 (Icon background)
+----------------------------
+- Class icons now have a background that follows day / night mode (pale
+  in light mode, dark navy at night) instead of always being dark, with a
+  soft shadow on the icon so it stays readable on the light background.
+
 2026-11-29 (Hard dungeons)
 --------------------------
 - Estimated Income: added the new Conquest Hard difficulties to Highest
