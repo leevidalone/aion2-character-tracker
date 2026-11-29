@@ -4,6 +4,26 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-11-29 (UI refresh)
+-----------------------
+- New look on every page, light and dark: deep navy surfaces, refined
+  blue accent, gold highlights, softer cards and controls, clearer focus.
+- New fonts (Bricolage Grotesque headings, Hanken Grotesk text), embedded
+  in the page so it still works offline.
+- Sidebar tidied: logo mark, quieter links, clear active-page marker,
+  "Pages" label removed.
+- Pages fade in when you switch (skipped if your device asks for reduced
+  motion). No features or saved data changed.
+
+2026-11-29
+----------
+- Party Planner: the Party / Force switch is now Party / Raid. Raid shows
+  Parties 1 and 2 only (Parties 3 and 4 are gone). Anyone who was in
+  Party 3 or 4 is moved to the bench the first time the page loads, with a
+  short message telling you how many. Switching back to Party still hides
+  Party 2 and shows how many players are in it.
+
+
 2026-11-06
 ----------
 - New "Party Planner" page in the sidebar: two parties of five (Tank, DPS,
