@@ -4,11 +4,20 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-11-29 (Hard dungeons)
+--------------------------
+- Estimated Income: added the new Conquest Hard difficulties to Highest
+  run: Krao Cave / Draupnir (item level 2,600), Urugugu Canyon / Vakron Sky
+  Island (2,700) and Fire Temple / Ferocious Horn Den (2,800), each 480,000
+  Kina per cube. Auto now picks the matching Hard tier once your item
+  level reaches it. Hard runs use the Expedition server run count.
+
 2026-11-29 (Pop-up animation)
 -----------------------------
 - Character list: the arrow beside each name is now a pencil (edit)
   button. The pop-up it opens fades and scales in and out smoothly. Inside
-  the pop-up the same button is a close (x) button.
+  the pop-up it is a close (x) button in the top-right corner that stays
+  in place while you scroll the card.
 
 2026-11-29 (Equal sizing)
 -------------------------
