@@ -12,6 +12,80 @@ Updating the site never resets anyone's saved characters.
   30, the same limits as the Extra buttons. The Extra buttons in the full
   card are now blue too, to match.
 
+2026-11-30 (Ranger equipment lines)
+-----------------------------------
+- Ranger > Equipment lines now match the "Welcome to Endgame" +20 build
+  on questlog.gg. Philosopher's Stone lines (the extra fixed line on each
+  item) are not listed. Hat, Pauldron, Top, Bottom, Gloves, Cloak, Boots,
+  both Earrings and the Necklace gained Hunter's Resolve and Focused Eye
+  (sub-skill lines) where the build has them, and lost the Accuracy and
+  Attack chips the build does not use. Critical Hit was added to Hat,
+  Pauldron, Boots and both Earrings. Rings: Gale Arrow replaced by
+  Tempest Shot (Might, Drill Dart, Deadshot, Tempest Shot, Snipe). New
+  Bracelet 1 and Bracelet 2 rows: Illusion* and Wisdom* first (the *
+  marks the priority stats), then Death and Destruction. Weapon and
+  Guard keep an Attack chip, and Multi-Hit Chance now looks like the
+  other chips (no blue outline). Chance tips for lines the page did not already have say "no
+  published rate". Ticks you already saved are kept.
+
+2026-11-30 (Auto buff keyboard)
+-------------------------------
+- Ranger > Keyboard Setup (Auto buff): checked columns 1, 2 and 12
+  against David's in-game screenshot. Column 1 (Bow of Blessing,
+  Supporting Fire, Vaizel's Authority, Burst Arrow) and column 12
+  (Tempest Shot, Drill Dart) already matched. Column 2 gained Explosive
+  Arrow at the top (above Snare Shot, Griffon Arrow, Gale Arrow). The
+  middle columns are unchanged.
+- Ranger Keyboard Setups (Auto and Manual buff): the key labels for
+  columns 9 and 10 now read Q and E, column 11 shows a left mouse click
+  icon and column 12 a right mouse click icon.
+- Ranger > Macros (Auto buff): Macro 1 is now Gale Arrow, Burst Arrow,
+  Drill Dart. The Drill Dart between Gale Arrow and Burst Arrow (and its
+  10 ms delay) was removed.
+- Ranger > Keyboard Setup (Manual Buff) rebuilt from David's in-game
+  hotbar screenshot. Column 1: Bow of Blessing, Supporting Fire,
+  Vaizel's Authority (rows 2-4). Column 2: Explosive Arrow, Snare Shot,
+  Griffon Arrow, Gale Arrow. Row 4 then continues Deadshot, Marking Shot,
+  and on the right Suppressing Arrow, Explosion Trap, Snipe, Drill Dart.
+  Column 12 has Tempest Shot (row 2) and Burst Arrow (row 3). One skill
+  in the screenshot (an orange swirl, Lv 4, row 4 column 5) is not one the
+  tracker has an icon for yet, so that slot is left empty. Key labels use
+  the same Q, E and left/right mouse click labels as the Auto setup.
+- Ranger > Macros (Manual Buff): Macro 1 is now Gale Arrow, Drill Dart
+  (one Drill Dart removed).
+
+2026-11-29 (Ranger specialties)
+-------------------------------
+- Ranger > Skill Specialties: Drill Dart is now 4 5 (+ 3 if Lv 20), and
+  Defiance (Level 12) is now 3 4 instead of 3 5.
+
+2026-11-29 (Stigma row)
+-----------------------
+- Ranger > Skills > Stigma Priority: new last row "335 Stigma+" with
+  Vaizel 20, Support 20, Blessing 20, Griffon 15, Explosive 20.
+- Ranger > Skills: Explosive Arrow now comes before Griffon Arrow in the
+  Stigma Priority order (and in the Stigma row of Skill Priority), and a
+  new note says that with the 5th stigma (335 Stigma+) Explosive Arrow 20
+  is better than Griffon Arrow 20.
+
+2026-11-29 (Arcana centred)
+---------------------------
+- Arcana cards: when the cards wrap onto a second row, the cards in the
+  bottom row are now centred under the row above instead of sitting on the
+  left (the two cards at the bottom of the 3-wide layout on wide screens).
+
+2026-11-29 (Genus Insight row)
+------------------------------
+- Genus Insight (Cogni, Fera, Natura, Varian, Special) now fits on a
+  single row on wide screens (about 1260px and wider), with each slot
+  showing the stat name above its value, no divider lines, and the
+  slots lining up across all five cards. Narrower screens keep the
+  previous wrapped layout.
+  Varian Slot 4 now lists only PvE Damage Boost % (2% ~ 4%); the
+  Front / Back DMG option was removed.
+  "PvE Damage Tolerance %" is shortened to "PvE Dmg Tolerance %" so it fits
+  on one line, and "Weapon Damage Boost" to "Weapon Dmg Boost".
+
 2026-11-29 (Archived link moved)
 --------------------------------
 - The Archived link now sits quietly under "Created by daveeb" at the
