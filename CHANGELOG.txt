@@ -4,6 +4,17 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-03 (Kina per claim size)
+--------------------------------
+- Under Est. Kina on the character card there are now small lines such as
+  "3x = 1,440,000", "2x = 960,000" and "1x = 480,000". They show the Kina
+  one run pays when claimed at 120, 80 or 40 energy (3x, 2x or 1x the
+  dungeon's Kina for the character's highest run). The amounts drop as the
+  server run count passes the Kina reduction caps. They follow membership
+  and the event buttons (members: 3x, 2x, 1x; non-members: 1x, plus 2x with
+  the 80 button on). The card is no taller than before.
+
+
 2026-12-03 (80 Energy Button checkbox)
 --------------------------------------
 - With membership off, the "120 Energy Button" checkbox is hidden and an
