@@ -1210,7 +1210,7 @@ function render(){
   const cardHtml=(c,col)=>{
     const r=calc(c,now),pct=Math.min(100,r.cur/ecap(c)*100);
     return `<div class="card${col?" col":""}" data-id="${c.id}">
-      <div class="row">${col?`<button class="g tog" data-a="tog" title="Edit" aria-label="Edit character">${PENCIL_SVG}</button>`:""}<span class="name">${clsIcon(c.cls)}${esc(c.name)}${c.il?`<span style="font-weight:400;font-size:1.1rem;color:var(--mu)"> · iLv ${c.il.toLocaleString("en-US")}</span>`:""}${cpHtml(c)}${rfHtml(c)}</span>${col?`<span class="runs"><b>${Math.floor((r.cur+(c.eb||0))/80)}</b> or <b>${Math.floor((r.cur+(c.eb||0))/40)}</b> runs left<small style="display:block;text-align:right;font-size:.75rem">at 80 or 40 energy each</small></span>`:""}</div>
+      <div class="row">${col?`<button class="g tog" data-a="tog" title="Edit" aria-label="Edit character">${PENCIL_SVG}</button>`:""}<span class="name">${clsIcon(c.cls)}${esc(c.name)}${c.il?`<span style="font-weight:400;font-size:1.1rem;color:var(--mu)"> · iLv ${c.il.toLocaleString("en-US")}</span>`:""}${cpHtml(c)}${rfHtml(c)}</span>${col?`<span class="runs">${vis.e120/*TEMP120*/?`<b style="color:#e8890c">${Math.floor((r.cur+(c.eb||0))/120)}</b> or `:""}<b>${Math.floor((r.cur+(c.eb||0))/80)}</b> or <b>${Math.floor((r.cur+(c.eb||0))/40)}</b> runs left<small style="display:block;text-align:right;font-size:.75rem">at ${vis.e120?"120, ":""}80 or 40 energy each</small></span>`:""}</div>
       ${col?mini(c,r,now):`
       <div class="big">${r.cur} <span class="mu">/ ${ecap(c)}</span>${c.eb?` <span class="bl">(+${c.eb})</span>`:""}</div>
       <div class="bar ${r.cur>=ecap(c)?"full":""}"><i style="width:${pct}%"></i></div>

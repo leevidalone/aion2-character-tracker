@@ -12,6 +12,10 @@ Updating the site never resets anyone's saved characters.
   the server run count like the other buttons. Temporary: it will be
   removed after the event. A new "120 Energy Button" checkbox in
   Show on page turns the buttons on or off (on by default).
+- Character list: the "runs left" line at the top right of each card now
+  starts with an orange number for 120-energy runs (for example "3 or 4
+  or 9 runs left, at 120, 80 or 40 energy each"). It follows the same
+  checkbox and is temporary too.
 
 2026-11-29 (Charged runs)
 -------------------------
