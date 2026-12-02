@@ -4,6 +4,41 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-03 (Energy buttons follow membership)
+---------------------------------------------
+- The 80 and 120 energy claims now need the membership switch. With
+  membership off, character cards only show the 40 button (and the
+  "runs left" line only counts 40-energy runs).
+- Temporary, for the limited-time event: with membership off an orange 80
+  button is added back, because the event lets non-members claim 80
+  energy. Members keep 40 and 80, plus the orange 120. Both orange
+  buttons use the "120 Energy Button" checkbox in Show on page, and the
+  orange number in the "runs left" line goes with them.
+
+
+2026-12-03 (Show on character card)
+-----------------------------------
+- Show on page now has a second heading, "Show on character card", under
+  the page boxes. The card options sit there: Nightmare Tickets,
+  Ascension Trial, 120 Energy Button and a new "Item Level & Combat
+  Power" checkbox.
+- Untick Item Level & Combat Power to hide the item level, combat power
+  and the small refresh arrow next to each character's name, in the list
+  and in the pop-up. Nothing is deleted: the numbers are still saved and
+  come back when you tick it again. The Item Level box in Estimated
+  Income and the Refresh all button are not affected.
+
+
+2026-12-03 (Hide tickets)
+-------------------------
+- New "Nightmare Tickets" and "Ascension Trial" checkboxes in Show on page
+  (both ticked by default). Untick one to hide it on every character
+  card, in the list and in the pop-up. Nothing is removed: your counts,
+  charged runs and resets keep running and come back when you tick it
+  again. With both hidden the card shows Energy, Odyle Morph, Shop
+  Purchases and Est. Kina in a tidy 2 x 2 grid.
+
+
 2026-12-03 (120 energy button, temporary)
 -----------------------------------------
 - Character cards: Expedition and Transcendence each get an orange 120
