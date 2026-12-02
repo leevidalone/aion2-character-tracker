@@ -4,6 +4,15 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-03 (120 energy button, temporary)
+-----------------------------------------
+- Character cards: Expedition and Transcendence each get an orange 120
+  button next to 40 and 80, for the limited-time event that allows 120
+  energy claims. It spends 120 energy (Charged Energy counts) and adds to
+  the server run count like the other buttons. Temporary: it will be
+  removed after the event. A new "120 Energy Button" checkbox in
+  Show on page turns the buttons on or off (on by default).
+
 2026-11-29 (Charged runs)
 -------------------------
 - Collapsed character card: a blue +1 button next to the Nightmare and
