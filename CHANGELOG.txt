@@ -4,6 +4,13 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-03 (80 Energy Button checkbox)
+--------------------------------------
+- With membership off, the "120 Energy Button" checkbox is hidden and an
+  "80 Energy Button" checkbox is shown in its place. Each one controls only
+  its own temporary event button (120 for members, 80 for non-members).
+
+
 2026-12-03 (Card layout and wording)
 ------------------------------------
 - Item Level and Combat Power are now two separate checkboxes.

@@ -533,7 +533,7 @@ button[data-a="adj"][data-k="nmb"][data-d="1"],button[data-a="adj"][data-k="ascb
 <div class="top"><h1>Aion 2 Character Tracker</h1></div>
 <p class="sub">Track Odyle Energy, weekly entries, Odyle Morph and shop purchases, shared server crafts and run counts, and estimated Kina income for all your characters. Saved in your browser only. <span class="sech" style="display:block;margin:16px 0 8px">Timers</span><span class="reset" id="reset"></span></p>
 <h2 class="sech sep">Setup</h2>
-<div class="card" id="vis"><b>Show on page</b><div class="row" style="margin-top:8px;gap:16px"><label><input type="checkbox" data-v="add">Add a Character</label><label><input type="checkbox" data-v="srv">Odyle Energy</label><label><input type="checkbox" data-v="dd">Daily Dungeon</label><label><input type="checkbox" data-v="pc">Server Run Count</label></div><div class="vsub"><b>Show on character card</b><div class="row" style="margin-top:8px;gap:16px"><label><input type="checkbox" data-v="nt">Nightmare Tickets</label><label><input type="checkbox" data-v="asc">Ascension Trial</label><label><input type="checkbox" data-v="ic">Item Level</label><label><input type="checkbox" data-v="cp">Combat Power</label><label><input type="checkbox" data-v="e120">120 Energy Button</label></div></div><div class="memrow"><img id="memimg" alt="" height="34"><span><b>Membership</b><small>Turn on if you have the membership. Enables the Odyle Shop Purchases (Windbreeze Merchants).</small></span><button type="button" class="msw" id="memsw" role="switch" aria-checked="true" aria-label="Membership"><span class="k"></span></button></div></div>
+<div class="card" id="vis"><b>Show on page</b><div class="row" style="margin-top:8px;gap:16px"><label><input type="checkbox" data-v="add">Add a Character</label><label><input type="checkbox" data-v="srv">Odyle Energy</label><label><input type="checkbox" data-v="dd">Daily Dungeon</label><label><input type="checkbox" data-v="pc">Server Run Count</label></div><div class="vsub"><b>Show on character card</b><div class="row" style="margin-top:8px;gap:16px"><label><input type="checkbox" data-v="nt">Nightmare Tickets</label><label><input type="checkbox" data-v="asc">Ascension Trial</label><label><input type="checkbox" data-v="ic">Item Level</label><label><input type="checkbox" data-v="cp">Combat Power</label><label id="l120"><input type="checkbox" data-v="e120">120 Energy Button</label><label id="l80" style="display:none"><input type="checkbox" data-v="e80">80 Energy Button</label></div></div><div class="memrow"><img id="memimg" alt="" height="34"><span><b>Membership</b><small>Turn on if you have the membership. Enables the Odyle Shop Purchases (Windbreeze Merchants).</small></span><button type="button" class="msw" id="memsw" role="switch" aria-checked="true" aria-label="Membership"><span class="k"></span></button></div></div>
 
 <div class="card" id="addcard">
   <div class="row">
@@ -1055,7 +1055,7 @@ const MEMIMG='data:image/webp;base64,UklGRn4wAABXRUJQVlA4WAoAAAAQAAAAvwAAnwAAQUx
 function ecap(c){return !mem&&c.cap===840?560:c.cap}
 let mem=1;try{if(localStorage.getItem(KEY+"-mem")==="0")mem=0}catch(e){}
 /*TEMP120*/ // Energy claim amounts: [amount, isTemporaryEventButton]. Members: 40, 80 (+120 event). Non-members: 40 (+80 event).
-function eAmts(){const a=[[40,0]];if(mem)a.push([80,0]);if(vis.e120)a.push(mem?[120,1]:[80,1]);return a}
+function eAmts(){const a=[[40,0]];if(mem)a.push([80,0]);if(mem?vis.e120:vis.e80)a.push(mem?[120,1]:[80,1]);return a}
 function runsHtml(c,r){const e=r.cur+(c.eb||0),a=eAmts().slice().reverse(),k=a.map(x=>x[0]);
   return `<span class="runs">${a.map(([n,t])=>`<b${t?' style="color:#e8890c"':""}>${Math.floor(e/n)}</b>`).join(" or ")} runs left<small title="${k.map(n=>n/40+"x = "+n+" energy").join(", ")} per claim" style="display:block;text-align:right;font-size:.75rem">with ${(k=>k.length>1?k.slice(0,-1).join(", ")+" or "+k[k.length-1]:k[0])(k.map(n=>n/40+"x"))} claims</small></span>`}
 function incomeInfo(c,now){
@@ -1188,7 +1188,7 @@ function parseDur(s){
   if(/^\d+(\.\d+)?$/.test(s))return +s;
   return NaN;
 }
-let vis={add:1,srv:1,dd:1,pc:1,e120:1,nt:1,asc:1,ic:1,cp:1};try{Object.assign(vis,JSON.parse(localStorage.getItem(KEY+"-vis")))}catch(e){}
+let vis={add:1,srv:1,dd:1,pc:1,e120:1,e80:1,nt:1,asc:1,ic:1,cp:1};try{Object.assign(vis,JSON.parse(localStorage.getItem(KEY+"-vis")))}catch(e){}
 let delPend=null,delTimer=0;
 const BIN_SVG=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>`;
 const delBtn=c=>String(c.id)===String(delPend)
@@ -1203,6 +1203,7 @@ function render(){
   for(const [k,id] of [["add","addcard"],["srv","srv"],["dd","dd"],["pc","pc"]])document.getElementById(id).style.display=vis[k]?"":"none";
   document.querySelector(".pair").style.display=document.getElementById("wkh").style.display=(vis.srv||vis.dd||vis.pc)?"":"none";
   document.querySelectorAll("#vis input").forEach(i=>{i.checked=!!vis[i.dataset.v]});
+  document.getElementById("l120").style.display=mem?"":"none";document.getElementById("l80").style.display=mem?"none":""; /*TEMP120*/
   document.getElementById("reset").innerHTML='<span class="rc"><small>Daily reset in</small><b>'+fmt(lastDaily(now)+86400000-now)+'</b></span><span class="rc"><small>Weekly reset in</small><b>'+fmt(nextReset()-now)+'</b></span><span class="rc" title="Starts every hour on the hour (community-confirmed schedule)"><small>Shugo Festival in</small><b style="color:var(--ac)">'+fmt((Math.floor(now/3600000)+1)*3600000-now)+'</b></span><span class="rc" title="Opens every 3 hours, at 02:00, 05:00, 08:00 ... UTC (community-observed, not an official schedule)"><small>Spacetime Rift in</small><b style="color:var(--ac)">'+fmt((Math.floor((now-7200000)/10800000)+1)*10800000+7200000-now)+'</b></span>';
   document.getElementById("srv").innerHTML='<h2 style="margin:0 0 4px;font-size:1.1rem;display:flex;align-items:center;justify-content:space-between;gap:8px">Odyle Energy (Shared)<span class="info" tabindex="0" role="note" aria-label="Information">i<span class="tip">Morphs left here are added to the first character’s estimated Kina.</span></span></h2>'+srvHtml(now);
   document.getElementById("dd").innerHTML=ddHtml(now);
@@ -1529,7 +1530,7 @@ document.getElementById("bki").onclick=()=>{
   let o;try{o=JSON.parse(document.getElementById("bkt").value)}catch(e){bkm("That doesn't look like a backup.");return}
   if(!o||o.app!=="aion2-tracker"||!o.data||typeof o.data!=="object"){bkm("That doesn't look like a backup.");return}
   try{Object.keys(o.data).forEach(k=>{if(k.indexOf(KEY)===0&&typeof o.data[k]==="string")localStorage.setItem(k,o.data[k])})}catch(e){bkm("Couldn't save the data in this browser.");return}
-  srv={cu:0,cat:0,su:0,sat:0,du:0,dat:0,db:0,xc:0,xcat:0,tc:0,tcat:0};vis={add:1,srv:1,dd:1,pc:1,e120:1,nt:1,asc:1,ic:1,cp:1};
+  srv={cu:0,cat:0,su:0,sat:0,du:0,dat:0,db:0,xc:0,xcat:0,tc:0,tcat:0};vis={add:1,srv:1,dd:1,pc:1,e120:1,e80:1,nt:1,asc:1,ic:1,cp:1};
   try{Object.assign(vis,JSON.parse(localStorage.getItem(KEY+"-vis")))}catch(e){}
   try{pcClosed=localStorage.getItem(KEY+"-pcclosed")==="1";ddClosed=localStorage.getItem(KEY+"-ddclosed")==="1"}catch(e){}
   load();loadSrv();render();bkm("Backup imported.");
