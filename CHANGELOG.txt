@@ -4,6 +4,18 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-03 (Card layout and wording)
+------------------------------------
+- Item Level and Combat Power are now two separate checkboxes.
+- On the character card, Odyle Morph and Shop Purchases always sit on the
+  same row, with Est. Kina after them. Energy and any visible Nightmare /
+  Ascension cells are on the row above.
+- The "runs left" caption now reads "with 3x, 2x or 1x claims" instead of
+  "at 120, 80 or 40 energy each" (3x = 120 energy, 2x = 80, 1x = 40;
+  hover the caption to see this). The "Odyle Energy Cubes" line in the
+  pop-up now follows the same membership rules as the buttons.
+
+
 2026-12-03 (Energy buttons follow membership)
 ---------------------------------------------
 - The 80 and 120 energy claims now need the membership switch. With
@@ -20,13 +32,13 @@ Updating the site never resets anyone's saved characters.
 -----------------------------------
 - Show on page now has a second heading, "Show on character card", under
   the page boxes. The card options sit there: Nightmare Tickets,
-  Ascension Trial, 120 Energy Button and a new "Item Level & Combat
-  Power" checkbox.
-- Untick Item Level & Combat Power to hide the item level, combat power
-  and the small refresh arrow next to each character's name, in the list
-  and in the pop-up. Nothing is deleted: the numbers are still saved and
-  come back when you tick it again. The Item Level box in Estimated
-  Income and the Refresh all button are not affected.
+  Ascension Trial, Item Level, Combat Power and 120 Energy Button.
+- Untick Item Level or Combat Power to hide it next to each character's
+  name, in the list and in the pop-up. The small refresh arrow stays
+  while at least one of them is shown. Nothing is deleted: the numbers
+  are still saved and come back when you tick the box again. The Item
+  Level box in Estimated Income and the Refresh all button are not
+  affected.
 
 
 2026-12-03 (Hide tickets)
@@ -35,8 +47,7 @@ Updating the site never resets anyone's saved characters.
   (both ticked by default). Untick one to hide it on every character
   card, in the list and in the pop-up. Nothing is removed: your counts,
   charged runs and resets keep running and come back when you tick it
-  again. With both hidden the card shows Energy, Odyle Morph, Shop
-  Purchases and Est. Kina in a tidy 2 x 2 grid.
+  again.
 
 
 2026-12-03 (120 energy button, temporary)
