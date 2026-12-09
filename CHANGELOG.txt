@@ -4,6 +4,45 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-10 (Design polish)
+--------------------------
+- Spacing now follows a 4px scale everywhere (4, 8, 12, 16, 20...), so gaps and
+  padding line up. Character cards are no taller than before.
+- Cards and pop-ups have layered shadows (a soft wide one, a tight one and a
+  faint top edge highlight) so they look lifted off the page.
+- In dark mode, surfaces get lighter the closer they are: page, then cards,
+  then the tiles on a card, then pop-up windows.
+- Rounded corners are matched where one rounded box sits inside another (party
+  planner cards inside their slots, the Undo button inside its toast).
+- Buttons have a soft colour again so they are easy to tell apart at a glance:
+  red for minus, Use All and delete, green for plus and Add, blue for the
+  bonus plus and everything else, amber for the temporary 120 energy button.
+  Each has a faint tinted fill and fills in solid when you hover it. The daily
+  and weekly reset timers are plain text.
+- Class icons are now the full-colour class emblems (one colour per class) in
+  place of the silver ones, on character cards and the Class Information pages.
+- The sidebar links now have icons: a person for Character Tracker, a group
+  for Party Planner and a book for Class Information. The icon turns accent
+  coloured on the page you are on.
+
+2026-12-09 (Microinteractions)
+------------------------------
+- The bar beside the current page in the sidebar now slides to the new page
+  instead of jumping (desktop).
+- Pages slide in from below when you go down the sidebar and from above when
+  you go up.
+- Buttons press in a little more (scale 0.96).
+- Character Tracker cards get a soft glow that follows the mouse (desktop).
+- The Add a Character and Server Run Count arrows rotate instead of swapping.
+- Deleting a character fades the card out and shows "Character deleted" with
+  an Undo button for 7 seconds. Undo puts it back in the same place.
+- Party Planner drag and drop is rewritten: the card follows your cursor, the
+  player you are hovering over slides into your old slot while you drag, and
+  everything settles smoothly when you drop. Press Esc to cancel. Moves from
+  the bin, Clear party and click-to-swap animate too. Dragging now works on
+  phones (press and hold a card for a moment, then drag).
+
+
 2026-12-03 (Kina per claim size)
 --------------------------------
 - Under Est. Kina on the character card there are now small lines such as
