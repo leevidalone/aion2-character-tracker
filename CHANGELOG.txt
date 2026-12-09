@@ -4,6 +4,25 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-10 (Floating +/- numbers)
+--------------------------------
+- When a button changes a number, a small green (+) or red (-) number floats up
+  above it to show what was added or taken away (for example +40 or -1), on
+  the character cards, the character pop-up and the Party Planner total.
+  Not shown for timers, and turned off when your device asks for reduced motion.
+- The 3x / 2x / 1x Kina lines are no longer on the card; they are in the
+  Est. Kina (i) hover instead.
+
+2026-12-10 (Time to full energy)
+--------------------------------
+- The compact character card shows the time until energy is full beside the
+  Energy label (for example "Energy · 2d 20h", or "Full" at the cap). Hover it
+  for the exact time.
+
+2026-12-10 (Mouse glow removed)
+--------------------------------
+- Removed the soft glow that followed the mouse over the character cards.
+
 2026-12-10 (Number roll)
 ------------------------
 - Numbers now count up or down to their new value when you press a button
