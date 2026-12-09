@@ -484,7 +484,7 @@ details[open]::details-content{block-size:auto}
 /* edit pencil matches the class icon size */
 #list .tog{width:38px;height:38px;padding:0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 #list .tog svg{width:18px;height:18px}
-.cico{background:var(--bg);border-color:var(--bd);transition:background-color .2s,border-color .2s}
+.cico{background:transparent;border-color:transparent}
 .cico img{filter:drop-shadow(0 1px 1px rgba(20,28,60,.6))}
 .delq{display:inline-flex;gap:0;margin-left:auto}
 .delq button{padding:8px 12px;font-size:.85rem;min-height:38px}
@@ -1428,6 +1428,9 @@ document.getElementById("list").onclick=ev=>{
 };
 let lastPt=null;
 function spot(x,y){const el=document.elementFromPoint(x,y),c=el&&el.closest&&el.closest(".card");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(x-r.left)+"px");c.style.setProperty("--my",(y-r.top)+"px")}
+/* number roll: when a button changes a number, the old value counts up or down to the new one, and bars slide. Only runs right after a button press, so timers ticking are untouched. */
+let numUntil=0;
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("button"))numUntil=performance.now()+500},true);
 document.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;lastPt=[e.clientX,e.clientY];spot(e.clientX,e.clientY)},{passive:true});
 new MutationObserver(()=>{if(lastPt)spot(lastPt[0],lastPt[1])}).observe(document.getElementById("list"),{childList:true});
 document.getElementById("addtog").onclick=()=>{
@@ -1513,9 +1516,9 @@ function fitBench(){let moved=false;{const b=S.slots.slice(B0).filter(Boolean);f
   let t=Math.max(N-B0,filled+1,last-(B0-1));if(t%2)t++;t+=B0;const before=S.slots.length;
   while(S.slots.length<t)S.slots.push(null);S.slots.length=t;return moved||S.slots.length!==before}
 function vis(){return S.force?2:1}
-function render(){const flipB=flipSnap();if(fitBench())save();let h="";for(let n=0;n<vis();n++){const f=n*5;h+=`<div class="card ppp"><h2>Party ${n+1}</h2><div class="ppst">${stats(f)}</div>`;for(let i=f;i<f+5;i++)h+=slotH(i);h+=`<div class="ppfoot"><button type="button" class="g" data-ppclr="${n}">\uD83E\uDDF9 Clear party</button></div></div>`}$("ppgrid").innerHTML=h;let b="";for(let i=B0;i<S.slots.length;i++)b+=slotH(i);$("ppbench").innerHTML=b;
+function render(){const flipB=flipSnap(),numB=window.numSnap?window.numSnap():null;if(fitBench())save();let h="";for(let n=0;n<vis();n++){const f=n*5;h+=`<div class="card ppp"><h2>Party ${n+1}</h2><div class="ppst">${stats(f)}</div>`;for(let i=f;i<f+5;i++)h+=slotH(i);h+=`<div class="ppfoot"><button type="button" class="g" data-ppclr="${n}">\uD83E\uDDF9 Clear party</button></div></div>`}$("ppgrid").innerHTML=h;let b="";for(let i=B0;i<S.slots.length;i++)b+=slotH(i);$("ppbench").innerHTML=b;
   $("pptitle").textContent=S.force?"Raid Planner":"Party Planner";$("ppforce").setAttribute("aria-checked",S.force?"true":"false");$("ppl0").style.color=S.force?"":"var(--tx)";$("ppl1").style.color=S.force?"var(--tx)":"";
-  let hc=0;if(!S.force)for(let i=5;i<B0;i++)if(S.slots[i])hc++;$("pphid").textContent=hc?hc+" player"+(hc===1?"":"s")+" in Party 2 hidden":"";flipPlay(flipB)}
+  let hc=0;if(!S.force)for(let i=5;i<B0;i++)if(S.slots[i])hc++;$("pphid").textContent=hc?hc+" player"+(hc===1?"":"s")+" in Party 2 hidden":"";flipPlay(flipB);if(numB)window.numApply(numB)}
 function clearParty(n){let moved=0;armedD=null;for(let i=n*5;i<n*5+5;i++){const id=S.slots[i];if(!id)continue;let j=S.slots.indexOf(null,B0);if(j<0){S.slots.push(null);j=S.slots.length-1}S.slots[j]=id;S.slots[i]=null;moved++}sel=null;save();render()}
 function toBench(i){const id=S.slots[i];if(!id)return;armedD=null;let j=S.slots.indexOf(null,B0);if(j<0){S.slots.push(null);j=S.slots.length-1}S.slots[j]=id;S.slots[i]=null;sel=null;save();render()}
 function removeBench(i){const id=S.slots[i];if(!id)return;const n=S.players[id].name;delete S.players[id];S.slots[i]=null;save();render()}
@@ -1719,6 +1722,40 @@ function chRefresh(){
 }
 function openCh(c){chId=c.id;if(!chDlg.open){chBody.scrollTop=0;chDlg.showModal()}chRefresh()}
 {const _r=render;render=function(){_r();chRefresh()}}
+{const NUMC=["#list .card[data-id]","#chbody","#srv","#dd","#pc","#ppgrid .ppst"];
+const SKIP="button,input,select,textarea,.rc,.tip,.tt,.info,h1,h2,h3,option";
+const TOK=/\d[\d,]*(?:\.\d+)?/g;
+const keyOf=(n,root,rk)=>{const a=[];for(let x=n;x&&x!==root;x=x.parentNode)a.push([...x.parentNode.childNodes].indexOf(x));return rk+":"+a.join(".")};
+const rootKey=r=>{if(r.dataset&&r.dataset.id)return"c"+r.dataset.id;if(r.id)return r.id;let k="";for(let x=r;x&&!x.id&&x.parentNode;x=x.parentNode)k+=[...x.parentNode.children].indexOf(x)+".";return k+(x0(r))};const x0=r=>{let x=r;while(x&&!x.id)x=x.parentNode;return x?x.id:""};
+const snap=()=>{const m=new Map();
+  NUMC.forEach(sel=>document.querySelectorAll(sel).forEach(root=>{const rk=rootKey(root);
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+    while(n=w.nextNode()){if(!/\d/.test(n.nodeValue)||n.parentElement.closest(SKIP))continue;m.set(keyOf(n,root,rk),n.nodeValue)}
+    root.querySelectorAll(".bar>i").forEach(i=>m.set(keyOf(i,root,rk),i.style.width))}));return m};
+const parse=t=>(t.match(TOK)||[]).map(x=>({v:parseFloat(x.replace(/,/g,"")),d:(x.split(".")[1]||"").length,c:x.indexOf(",")>-1}));
+const skel=t=>t.replace(TOK,"#");
+const fmt=(v,d,c)=>c?v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}):v.toFixed(d);
+const roll=(node,from,to)=>{const a=parse(from),b=parse(to);if(!a.length||a.length!==b.length||skel(from)!==skel(to))return;
+  if(a.every((x,i)=>x.v===b[i].v))return;const t0=performance.now(),D=450;
+  const frame=now=>{if(!node.isConnected)return;const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);let i=0;
+    node.nodeValue=to.replace(TOK,()=>{const x=a[i],y=b[i++];return fmt(x.v+(y.v-x.v)*e,y.d,y.c)});
+    if(k<1)requestAnimationFrame(frame);else node.nodeValue=to};
+  node.nodeValue=from;requestAnimationFrame(frame)};
+const on=()=>performance.now()<numUntil&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
+window.numSnap=()=>on()?snap():null;
+window.numApply=before=>{if(!before)return;
+  const bars=[];
+  NUMC.forEach(sel=>document.querySelectorAll(sel).forEach(root=>{const rk=rootKey(root);
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const todo=[];
+    while(n=w.nextNode()){if(!/\d/.test(n.nodeValue)||n.parentElement.closest(SKIP))continue;const o=before.get(keyOf(n,root,rk));if(o!=null&&o!==n.nodeValue)todo.push([n,o,n.nodeValue])}
+    todo.forEach(([n,o,t])=>roll(n,o,t));
+    root.querySelectorAll(".bar>i").forEach(i=>{const o=before.get(keyOf(i,root,rk));if(o!=null&&o!==i.style.width)bars.push([i,o,i.style.width])})}));
+  if(bars.length){bars.forEach(([i,o])=>{const to=i.style.width;i.dataset.to=to;i.style.transition="none";i.style.width=o});void document.body.offsetWidth;
+    bars.forEach(([i])=>{i.style.transition="width .45s cubic-bezier(.2,.8,.2,1)";i.style.width=i.dataset.to});
+    setTimeout(()=>bars.forEach(([i])=>{i.style.transition=""}),520)}};
+const _r=render;
+render=function(){const before=window.numSnap();_r.apply(this,arguments);window.numApply(before)};
+}
 chDlg.onclick=ev=>{if(ev.target===chDlg||ev.target.closest("#chx")){chDlg.close();return}document.getElementById("list").onclick(ev)};
 chDlg.onchange=ev=>document.getElementById("list").onchange(ev);
 chDlg.addEventListener("toggle",ev=>{const d=ev.target;if(!d.dataset||!d.dataset.so)return;const card=d.closest(".card"),c=chars.find(x=>String(x.id)===card.dataset.id);if(c){c.so=d.open;save()}},true);

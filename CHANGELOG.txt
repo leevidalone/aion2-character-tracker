@@ -4,6 +4,16 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-10 (Number roll)
+------------------------
+- Numbers now count up or down to their new value when you press a button
+  (+10, +40, -1, +1, 40, 80, 120, Use All and so on), on the character cards,
+  the character pop-up and the shared cards. The energy bar in the pop-up
+  slides too. Also on the Party Planner (Total / Avg power) when a button
+  changes it. Timers and numbers that change by themselves are not animated.
+  Class icons no longer sit in a coloured box, so they blend into the card.
+  Turned off when your device asks for reduced motion.
+
 2026-12-10 (Design polish)
 --------------------------
 - Spacing now follows a 4px scale everywhere (4, 8, 12, 16, 20...), so gaps and
