@@ -588,6 +588,9 @@ button:disabled{background:transparent!important}
 :root[data-theme="dark"] .numf.dn{color:#ff7a7e}
 @keyframes numf{0%{opacity:0;transform:translate(-50%,-60%)}15%{opacity:1}60%{opacity:1}100%{opacity:0;transform:translate(-50%,-240%)}}
 @media (prefers-reduced-motion:reduce){.numf{display:none}}
+.mini b.zero,.big.zero{color:#e5484d}:root[data-theme="dark"] .mini b.zero,:root[data-theme="dark"] .big.zero{color:#ff7a7e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mini b.zero,:root:not([data-theme="light"]) .big.zero{color:#ff7a7e}:root:not([data-theme="light"]) .numf.dn{color:#ff7a7e}}
+.big.zero .mu{color:inherit;opacity:.7}
 /*SKIN-END*/
 </style>
 </head>
@@ -1092,7 +1095,7 @@ function mini(c,r,now){
   const bl=x=>x?` <span class="bl">(+${x})</span>`:"";
   const cell=(l,v,x,k)=>`<div${k?` class="${k}"`:""}><small>${l}</small><b>${v}</b>${x?`<div class="cv ebr">${x}</div>`:""}</div>`;
   const sp=(m,l)=>`<div class="eg"><span>${l}</span>${eAmts()/*TEMP120*/.map(([x,t])=>`<button data-a="espend" data-n="${x}" data-m="${m}" ${t?`data-t="1" title="Limited-time event: ${x} energy claim (temporary)" `:""}${r.cur+(c.eb||0)>=x?"":"disabled"}>${x}</button>`).join("")}</div>`;
-  const energy=`<div><small>Energy <span class="etm" title="${r.full===null?"Energy is full":"Time until energy is full: "+fmt(r.full)}"><i>&middot; </i>${r.full===null?"Full":efmt(r.full)}</span></small><b>${r.cur}/${ecap(c)}${bl(c.eb)}</b><div class="cv ebr">${[10,40].map(x=>`<button data-a="eplus" data-n="${x}" title="Add ${x} Charged Energy" ${(c.eb||0)<2000?"":"disabled"}>+${x}</button>`).join("")}</div></div>`;
+  const energy=`<div><small>Energy <span class="etm" title="${r.full===null?"Energy is full":"Time until energy is full: "+fmt(r.full)}"><i>&middot; </i>${r.full===null?"Full":efmt(r.full)}</span></small><b${r.cur<=0&&!c.eb?' class="zero"':""}>${r.cur}/${ecap(c)}${bl(c.eb)}</b><div class="cv ebr">${[10,40].map(x=>`<button data-a="eplus" data-n="${x}" title="Add ${x} Charged Energy" ${(c.eb||0)<2000?"":"disabled"}>+${x}</button>`).join("")}</div></div>`;
   const trash=delBtn(c);
   return `<div class="mini">${energy}${vis.nt?`${cell("Nightmare",`${n.cur}/14${bl(c.nmb)}`,`<button data-a="adj" data-k="nm" data-d="-1" ${n.cur+(c.nmb||0)>0?"":"disabled"}>-1</button><button data-a="adj" data-k="nm" data-d="1" ${n.cur<14?"":"disabled"}>+1</button><button data-a="adj" data-k="nmb" data-d="1" title="Add 1 charged run" aria-label="Add 1 charged Nightmare run" ${(c.nmb||0)<14?"":"disabled"}>+1</button>`)}`:""}${vis.asc?`${cell("Ascension",`${a.left}/3${bl(c.ascb)}`,`<button data-a="adj" data-k="asc" data-d="-1" ${a.left+(c.ascb||0)>0?"":"disabled"}>-1</button><button data-a="adj" data-k="asc" data-d="1" ${a.left<3?"":"disabled"}>+1</button><button data-a="adj" data-k="ascb" data-d="1" title="Add 1 charged run" aria-label="Add 1 charged Ascension run" ${(c.ascb||0)<30?"":"disabled"}>+1</button>`)}`:""}${cell("Odyle Morph",`${4-crUsed(c,now)}/4`,`<button data-a="adj" data-k="cr" data-d="-1" ${crUsed(c,now)<4?"":"disabled"}>-1</button><button data-a="adj" data-k="cr" data-d="1" ${crUsed(c,now)>0?"":"disabled"}>+1</button>`,"nr")}${mem?cell("Shop Purchases <span class='info sm tl' tabindex='0' role='note' aria-label='Information'>i<span class='tip'>Membership is required to buy these. They are only sold by the Windbreeze Merchants.</span></span>",`${4-shUsed(c,now)}/4`,`<button data-a="adj" data-k="sh" data-d="-1" ${shUsed(c,now)<4?"":"disabled"}>-1</button><button data-a="adj" data-k="sh" data-d="1" ${shUsed(c,now)>0?"":"disabled"}>+1</button>`):""}<div class="kt"><div><small>Est. Kina <span class="info sm" tabindex="0" role="note" aria-label="Information">i<span class="tip">Estimate from your current energy only (plus any Odyle Morph and shop purchases left), with 100,000 Kina taken off for each shop purchase left. Energy that recharges later is not included. ${inf?`<br><br>Kina for one run at the current server run count:<br>${inf.kl.map(([x,v])=>`${x}x (${x*40} energy) = ${v.toLocaleString("en-US")}`).join("<br>")}`:""}</span></span></small><b>${inf?`${(inf.est/1e6).toFixed(1)}M`:"&ndash;"}</b></div></div><div class="mft">${sp("xc","Expedition")}${sp("tc","Transcendence")}${trash}</div></div>`;
 }
@@ -1301,7 +1304,7 @@ function render(){
     return `<div class="card${col?" col":""}" data-id="${c.id}">
       <div class="row">${col?`<button class="g tog" data-a="tog" title="Edit" aria-label="Edit character">${PENCIL_SVG}</button>`:""}<span class="name">${clsIcon(c.cls)}${esc(c.name)}${c.il&&vis.ic?`<span style="font-weight:400;font-size:1.1rem;color:var(--mu)"> · iLv ${c.il.toLocaleString("en-US")}</span>`:""}${vis.cp?cpHtml(c):""}${vis.ic||vis.cp?rfHtml(c):""}</span>${col?`${runsHtml(c,r)}`:""}</div>
       ${col?mini(c,r,now):`
-      <div class="big">${r.cur} <span class="mu">/ ${ecap(c)}</span>${c.eb?` <span class="bl">(+${c.eb})</span>`:""}</div>
+      <div class="big${r.cur<=0&&!c.eb?" zero":""}">${r.cur} <span class="mu">/ ${ecap(c)}</span>${c.eb?` <span class="bl">(+${c.eb})</span>`:""}</div>
       <div class="bar ${r.cur>=ecap(c)?"full":""}"><i style="width:${pct}%"></i></div>
       <div class="mu">Odyle Energy Cubes: ${eAmts()/*TEMP120*/.map(([n])=>Math.floor((r.cur+(c.eb||0))/n)+" at "+n+" each").join(" · ")}<br>${r.full===null?"At cap, spend it!":"Next +"+c.amt+" in "+fmt(nextTick(now)-now)+" · Full in "+fmt(r.full)}</div>
       ${spendHtml(c,r)}

@@ -4,6 +4,11 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-10 (Empty energy)
+--------------------------------
+- A character with 0 energy and no Charged Energy now shows the energy number in
+  red (on the card and in the pop-up).
+
 2026-12-10 (Floating +/- numbers)
 --------------------------------
 - When a button changes a number, a small green (+) or red (-) number floats up
