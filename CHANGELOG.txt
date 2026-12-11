@@ -4,6 +4,25 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-12 (Refresh buttons)
+--------------------------------
+- Refresh all, Refresh combat power (Party Planner) and the small refresh arrow
+  on each character now show what is happening. The button spins while it
+  works, then shows a green tick (or a red cross if something failed) for two
+  seconds, then goes back to normal.
+- The Search & add to bench button in the Party Planner spins the same way
+  while it searches.
+
+2026-12-12 (Polish)
+--------------------------------
+- The emoji on the Party Planner buttons, the edit pencil, Clear party and the
+  combat power swords are now simple line icons like the sidebar ones.
+- The Class Information link above each class page is plain muted text.
+- Equipment lines have small rounded corners instead of full pills.
+- The Shugo Festival and Spacetime Rift timers are plain text instead of blue.
+- Lighter page title, and a shorter intro line under it.
+- Filled Party Planner slots no longer have a dashed outline.
+
 2026-12-10 (Empty energy)
 --------------------------------
 - A character with 0 energy and no Charged Energy now shows the energy number in

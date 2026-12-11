@@ -591,6 +591,29 @@ button:disabled{background:transparent!important}
 .mini b.zero,.big.zero{color:#e5484d}:root[data-theme="dark"] .mini b.zero,:root[data-theme="dark"] .big.zero{color:#ff7a7e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mini b.zero,:root:not([data-theme="light"]) .big.zero{color:#ff7a7e}:root:not([data-theme="light"]) .numf.dn{color:#ff7a7e}}
 .big.zero .mu{color:inherit;opacity:.7}
+
+/* unslop polish: line icons for buttons, quieter breadcrumb, rectangular chips, lighter title, plain party slots */
+.bi{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:8px}
+.bi.only{margin:0;vertical-align:-3px}
+.bi.cp{width:14px;height:14px;margin:0 4px 0 0;vertical-align:-2px}
+.bcl{color:var(--mu);text-decoration:none}.bcl:hover{color:var(--tx);text-decoration:underline}
+.chip,.chipx{border-radius:6px}
+h1{font-weight:600}
+.ppslot:has(.ppcard){border-color:transparent}
+.row>.name{min-width:min(100%,220px)}
+
+/* refresh buttons: spinning while working, tick or cross when done, then back to normal */
+@keyframes rfspin{to{transform:rotate(360deg)}}
+.rfspin{display:inline-block;animation:rfspin .9s linear infinite}
+@media (prefers-reduced-motion:reduce){.rfspin{animation:none}}
+button.rfs-busy{pointer-events:none}
+button.rfs-ok{--rc:#1a9d5c;--hc:color-mix(in srgb,#1a9d5c 55%,transparent);--hv:#1a9d5c;--rfc:var(--ok)}
+button.rfs-no{--rc:#e5484d;--hc:color-mix(in srgb,#e5484d 55%,transparent);--hv:#e5484d;--rfc:#e5484d}
+:root[data-theme="dark"] button.rfs-no{--rfc:#ff7a7e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.rfs-no{--rfc:#ff7a7e}}
+button.rfs-ok,button.rfs-no{color:var(--rfc)}
+/* keep the done colours while the pointer is still on the button */
+button.rfs-ok:hover:not(:disabled),button.rfs-no:hover:not(:disabled),button.g.rfs-ok:not([data-a]):not([data-sk]):not([data-dk]):hover:not(:disabled),button.g.rfs-no:not([data-a]):not([data-sk]):not([data-dk]):hover:not(:disabled){background:color-mix(in srgb,var(--rc) 9%,transparent)!important;color:var(--rfc)!important;border-color:var(--hc)!important}
 /*SKIN-END*/
 </style>
 </head>
@@ -608,7 +631,7 @@ button:disabled{background:transparent!important}
 <dialog id="chdlg" aria-label="Character details"><button type="button" class="g chx" id="chx" title="Close" aria-label="Close">✕</button><div id="chbody"></div></dialog>
 <main id="pg-char">
 <div class="top"><h1>Aion 2 Character Tracker</h1></div>
-<p class="sub">Track Odyle Energy, weekly entries, Odyle Morph and shop purchases, shared server crafts and run counts, and estimated Kina income for all your characters. Saved in your browser only. <span class="sech" style="display:block;margin:16px 0 8px">Timers</span><span class="reset" id="reset"></span></p>
+<p class="sub">Track energy, weekly runs and estimated Kina for all your characters. Everything is saved in your browser. <span class="sech" style="display:block;margin:16px 0 8px">Timers</span><span class="reset" id="reset"></span></p>
 <h2 class="sech sep">Setup</h2>
 <div class="card" id="vis"><b>Show on page</b><div class="row" style="margin-top:8px;gap:16px"><label><input type="checkbox" data-v="add">Add a Character</label><label><input type="checkbox" data-v="srv">Odyle Energy</label><label><input type="checkbox" data-v="dd">Daily Dungeon</label><label><input type="checkbox" data-v="pc">Server Run Count</label></div><div class="vsub"><b>Show on character card</b><div class="row" style="margin-top:8px;gap:16px"><label><input type="checkbox" data-v="nt">Nightmare Tickets</label><label><input type="checkbox" data-v="asc">Ascension Trial</label><label><input type="checkbox" data-v="ic">Item Level</label><label><input type="checkbox" data-v="cp">Combat Power</label><label id="l120"><input type="checkbox" data-v="e120">120 Energy Button</label><label id="l80" style="display:none"><input type="checkbox" data-v="e80">80 Energy Button</label></div></div><div class="memrow"><img id="memimg" alt="" height="34"><span><b>Membership</b><small>Turn on if you have the membership. Enables the Odyle Shop Purchases (Windbreeze Merchants).</small></span><button type="button" class="msw" id="memsw" role="switch" aria-checked="true" aria-label="Membership"><span class="k"></span></button></div></div>
 
@@ -891,7 +914,7 @@ button:disabled{background:transparent!important}
 </main>
 <main id="pg-cls-ranger" hidden>
   <div class="top"><h1><span id="clshd-ranger"></span>Ranger</h1></div>
-  <p class="sub"><a href="#cls" class="pgj" data-pg="cls" style="color:var(--ac)">Class Information</a> &rsaquo; Ranger</p>
+  <p class="sub"><a href="#cls" class="pgj bcl" data-pg="cls">Class Information</a> &rsaquo; Ranger</p>
   <h2 class="sech sep">Equipment</h2>
   <div class="card eqcard" data-eqk=""><div class="grow"><b>Weapon</b><div class="chips"><span class="chip" tabindex="0" data-tip="Chance to obtain: 2%">DMG Boost</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 4%">Wep DMG Boost</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 4%">Combat Speed</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 6%">Might</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 7%">Attack</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 6%">Multi-Hit Chance</span></div></div>
 <div class="grow"><b>Guard</b><div class="chips"><span class="chip" tabindex="0" data-tip="Chance to obtain: 2%">DMG Boost</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 4%">Wep DMG Boost</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 4%">Combat Speed</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 6%">Might</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 7%">Attack</span><span class="chip" tabindex="0" data-tip="Chance to obtain: 6%">Multi-Hit Chance</span></div></div>
@@ -1035,9 +1058,9 @@ button:disabled{background:transparent!important}
 <main id="pg-party" hidden>
   <div class="top"><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><h1 id="pptitle">Party Planner</h1><div class="ppsw"><span id="ppl0">Party</span><button type="button" class="ppsws" id="ppforce" role="switch" aria-checked="false" aria-label="Raid Planner mode (Parties 1 and 2)" title="Switch between Party Planner (1 party) and Raid Planner (2 parties)"></button><span id="ppl1">Raid</span><span id="pphid" style="font-size:.8rem;margin-left:8px"></span></div></div></div>
   <p class="sub">Drag a player onto another slot to swap. On touch, tap a player, then tap where it should go. Tap an empty slot to add a player, or the pencil to edit one. Saved in this browser.</p>
-  <div class="row" style="margin-bottom:12px"><button type="button" class="g" id="ppcopy">📋 Copy as text</button><button type="button" class="g" id="pprefresh">🔄 Refresh combat power</button><button type="button" class="del" id="pprst">🗑️ Reset</button><span class="mu" id="ppmsg" style="font-size:.85rem"></span></div>
+  <div class="row" style="margin-bottom:12px"><button type="button" class="g" id="ppcopy"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Copy as text</button><button type="button" class="g" id="pprefresh"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg>Refresh combat power</button><button type="button" class="del" id="pprst"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Reset</button><span class="mu" id="ppmsg" style="font-size:.85rem"></span></div>
   <div class="card" id="ppfind"><b>Find a character</b><div class="mu" style="font-size:.85rem">Looks up the class and combat power from the official character search and adds the character to the bench.</div>
-    <div class="ppsrow"><input id="ppsn" placeholder="Character name" maxlength="30" autocomplete="off" aria-label="Character name"><select id="ppsr" aria-label="Region"></select><select id="ppss" aria-label="Server"></select><button type="button" id="ppsgo">🔍 Search &amp; add to bench</button></div>
+    <div class="ppsrow"><input id="ppsn" placeholder="Character name" maxlength="30" autocomplete="off" aria-label="Character name"><select id="ppsr" aria-label="Region"></select><select id="ppss" aria-label="Server"></select><button type="button" id="ppsgo"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search &amp; add to bench</button></div>
     <div class="mu" id="ppsm" style="margin-top:8px;font-size:.85rem"></div></div>
   <div class="ppgrid" id="ppgrid"></div>
   <div class="card ppbench"><h2>Bench</h2><div class="ppbg" id="ppbench"></div></div>
@@ -1046,8 +1069,8 @@ button:disabled{background:transparent!important}
     <label>Power (e.g. 211k)</label><input id="ppfp" maxlength="10">
     <label>Class</label><input id="ppfc" list="ppcl" maxlength="20">
     <datalist id="ppcl"><option>Templar<option>Gladiator<option>Ranger<option>Sorcerer<option>Spiritmaster<option>Chanter<option>Cleric<option>Assassin</datalist>
-    <div class="row" style="margin-top:16px;justify-content:flex-end"><button type="button" class="del" id="ppdel">🗑️ Delete</button><button type="button" class="g" id="ppcan">✖️ Cancel</button><button type="button" id="ppsave">💾 Save</button></div></div></dialog>
-  <dialog id="pptxt"><b>Copy this</b><textarea id="ppout" readonly></textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button type="button" id="ppclose">✖️ Close</button></div></dialog>
+    <div class="row" style="margin-top:16px;justify-content:flex-end"><button type="button" class="del" id="ppdel"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</button><button type="button" class="g" id="ppcan"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Cancel</button><button type="button" id="ppsave"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>Save</button></div></div></dialog>
+  <dialog id="pptxt"><b>Copy this</b><textarea id="ppout" readonly></textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button type="button" id="ppclose"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Close</button></div></dialog>
 </main>
 </div>
 </div>
@@ -1151,9 +1174,24 @@ function incomeInfo(c,now){
   const kl=eAmts().map(([n])=>[n/40,kx(n/40)]).reverse();
   return {kl,sel,cw,base,mo,sh,sv,first,mm:mo+sv,en,isT,cnt,m:mult(t,cnt),cost,total,shc:sh*100000,est:total-sh*100000,net:total-cost,now:sum(base),full:sel.k*cw};
 }
-const CPI='⚔️';
+const CPI='<svg class="bi cp" viewBox="0 0 24 24" aria-hidden="true"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/></svg>';
 function cpFmt(v){v=Math.round(v);return v>=1e6?(v/1e6).toFixed(2).replace(/\.?0+$/,"")+"M":v>=1e4?(v/1e3).toFixed(1).replace(/\.0$/,"")+"K":String(v)}
-function rfHtml(c){return c.lk?`<button class="g rfb" data-a="refresh" type="button" title="Refresh item level and combat power from the game" aria-label="Refresh from game">↻</button>`:""}
+/* refresh buttons: idle -> spinning -> done (tick or cross for 2 s) -> idle */
+const RFP={go:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',ok:'<path d="M20 6 9 17l-5-5"/>',no:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'};
+function rfSvg(k,spin){return `<svg class="bi${spin?" rfspin":""}" viewBox="0 0 24 24" aria-hidden="true">${RFP[k]}</svg>`}
+const rfTm=new WeakMap();
+function rfSet(b,st,label){
+  clearTimeout(rfTm.get(b));if(b.dataset.idle===undefined)b.dataset.idle=b.innerHTML;
+  if(st==="busy"&&b.classList.contains("rfs-busy")){b.querySelector(".rfl").textContent=label;return}
+  b.classList.remove("rfs-busy","rfs-ok","rfs-no");
+  if(st==="idle"){b.innerHTML=b.dataset.idle;return}
+  b.classList.add("rfs-"+st);b.innerHTML=rfSvg(st==="busy"?"go":st,st==="busy")+'<span class="rfl">'+label+'</span>';
+  if(st!=="busy")rfTm.set(b,setTimeout(()=>rfSet(b,"idle"),2000))}
+const rfSt={},rfId={};
+function rfGlyph(st){return st==="busy"?'<span class="rfspin">↻</span>':st==="ok"?"✓":st==="no"?"✕":"↻"}
+function rfTitle(st){return st==="no"?"Refresh failed. Try again later.":"Refresh item level and combat power from the game"}
+function rfPaint(c){const st=rfSt[c.id];document.querySelectorAll('.card[data-id="'+c.id+'"] .rfb').forEach(b=>{b.className="g rfb"+(st?" rfs-"+st:"");b.innerHTML=rfGlyph(st);b.title=rfTitle(st)})}
+function rfHtml(c){const st=rfSt[c.id];return c.lk?`<button class="g rfb${st?" rfs-"+st:""}" data-a="refresh" type="button" title="${rfTitle(st)}" aria-label="Refresh from game">${rfGlyph(st)}</button>`:""}
 function cpHtml(c){return c.cp?`<span class="cpw" title="Combat power ${c.cp.toLocaleString("en-US")}">${CPI} ${cpFmt(c.cp)}</span>`:""}
 const RELAY="https://aion2-lookup.leedavi-98.workers.dev";
 const REGIONS=[["naw","North America - West"],["nae","North America - East"],["eu","Europe"],["as","Asia"],["la","Latin America"]];
@@ -1196,12 +1234,13 @@ async function doLookup(c,card){
   applyIL(c,j,name,region,server);save();render();
 }
 async function doRefresh(c,b){
-  if(!c.lk)return;b.classList.add("spin");b.disabled=true;
+  if(!c.lk||rfSt[c.id]==="busy")return;clearTimeout(rfId[c.id]);rfSt[c.id]="busy";rfPaint(c);
   let ok=false;
   try{const j=await fetchIL(c.lk.name,c.lk.region,c.lk.serverId);
     if(j&&j.itemLevel!=null){c.il=Math.min(10000,Math.round(j.itemLevel));if(j.combatPower)c.cp=Math.round(j.combatPower);if(!c.cls&&CLS[j.className])c.cls=j.className;c.lkAt=Date.now();c.lkm="Updated: "+j.className+" Lv "+j.level+" on "+j.serverName+" · item level "+c.il;ok=true}}catch(e){}
-  if(!ok){c.lkm="Refresh failed. Try again later.";b.title="Refresh failed. Try again later."}
-  save();render();
+  if(!ok)c.lkm="Refresh failed. Try again later.";
+  rfSt[c.id]=ok?"ok":"no";save();render();
+  rfId[c.id]=setTimeout(()=>{delete rfSt[c.id];rfPaint(c)},2000);
 }
 async function autoIL(){
   const now=Date.now();let ch=false;
@@ -1291,7 +1330,7 @@ function render(){
   document.querySelector(".pair").style.display=document.getElementById("wkh").style.display=(vis.srv||vis.dd||vis.pc)?"":"none";
   document.querySelectorAll("#vis input").forEach(i=>{i.checked=!!vis[i.dataset.v]});
   document.getElementById("l120").style.display=mem?"":"none";document.getElementById("l80").style.display=mem?"none":""; /*TEMP120*/
-  document.getElementById("reset").innerHTML='<span class="rc"><small>Daily reset in</small><b>'+fmt(lastDaily(now)+86400000-now)+'</b></span><span class="rc"><small>Weekly reset in</small><b>'+fmt(nextReset()-now)+'</b></span><span class="rc" title="Starts every hour on the hour (community-confirmed schedule)"><small>Shugo Festival in</small><b style="color:var(--ac)">'+fmt((Math.floor(now/3600000)+1)*3600000-now)+'</b></span><span class="rc" title="Opens every 3 hours, at 02:00, 05:00, 08:00 ... UTC (community-observed, not an official schedule)"><small>Spacetime Rift in</small><b style="color:var(--ac)">'+fmt((Math.floor((now-7200000)/10800000)+1)*10800000+7200000-now)+'</b></span>';
+  document.getElementById("reset").innerHTML='<span class="rc"><small>Daily reset in</small><b>'+fmt(lastDaily(now)+86400000-now)+'</b></span><span class="rc"><small>Weekly reset in</small><b>'+fmt(nextReset()-now)+'</b></span><span class="rc" title="Starts every hour on the hour (community-confirmed schedule)"><small>Shugo Festival in</small><b>'+fmt((Math.floor(now/3600000)+1)*3600000-now)+'</b></span><span class="rc" title="Opens every 3 hours, at 02:00, 05:00, 08:00 ... UTC (community-observed, not an official schedule)"><small>Spacetime Rift in</small><b>'+fmt((Math.floor((now-7200000)/10800000)+1)*10800000+7200000-now)+'</b></span>';
   document.getElementById("srv").innerHTML='<h2 style="margin:0 0 4px;font-size:1.1rem;display:flex;align-items:center;justify-content:space-between;gap:8px">Odyle Energy (Shared)<span class="info" tabindex="0" role="note" aria-label="Information">i<span class="tip">Morphs left here are added to the first character’s estimated Kina.</span></span></h2>'+srvHtml(now);
   document.getElementById("dd").innerHTML=ddHtml(now);
   
@@ -1367,13 +1406,12 @@ document.getElementById("add").onclick=async()=>{
 document.getElementById("list").addEventListener("toggle",ev=>{const d=ev.target;if(!d.dataset||!d.dataset.so)return;const card=d.closest(".card"),c=chars.find(x=>String(x.id)===card.dataset.id);if(c){c.so=d.open;save()}},true);
 document.getElementById("refall").onclick=async()=>{
   const rb=document.getElementById("refall"),list=chars.filter(c=>c.lk);if(!list.length||rb.dataset.busy)return;
-  rb.dataset.busy="1";rb.disabled=true;let ok=0,k=0;
-  for(const c of list){k++;rb.textContent="Refreshing "+k+"/"+list.length+"...";
+  rb.dataset.busy="1";let ok=0,k=0;
+  for(const c of list){k++;rfSet(rb,"busy","Refreshing "+k+"/"+list.length+"...");
     try{const j=await fetchIL(c.lk.name,c.lk.region,c.lk.serverId);
       if(j&&j.itemLevel!=null){c.il=Math.min(10000,Math.round(j.itemLevel));if(j.combatPower)c.cp=Math.round(j.combatPower);if(!c.cls&&CLS[j.className])c.cls=j.className;c.lkAt=Date.now();ok++}}catch(e){}}
   save();delete rb.dataset.busy;render();
-  rb.textContent=ok===list.length?"Updated "+ok+" ✓":"Updated "+ok+"/"+list.length;
-  setTimeout(()=>{if(!rb.dataset.busy)rb.textContent="Refresh all"},3000);
+  rfSet(rb,ok===list.length?"ok":"no",ok===list.length?"Updated "+ok:"Updated "+ok+"/"+list.length);
 };
 document.getElementById("colall").onclick=()=>{const to=!chars.every(c=>c.col);chars.forEach(c=>c.col=to);save();render()};
 document.getElementById("list").onclick=ev=>{
@@ -1513,14 +1551,14 @@ function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 Object.keys(COL).forEach(k=>COLN[cnorm(k)]=COL[k]);
 function roleSel(i){return `<select class="pprs" data-ppr="${i}" aria-label="Role">${ROLE_OPTS.map(r=>`<option${r===S.roles[i]?" selected":""}>${r}</option>`).join("")}</select>`}
 function slotH(i){const id=S.slots[i],p=id&&S.players[id];
-  const inner=p?`<div class="ppcard" data-ppi="${i}" data-pid="${id}" style="--c:${COLN[cnorm(p.cls)]||"#888"}"><div class="ppinfo"><div class="ppname">${esc(p.name)}</div><div class="ppcls">${esc(p.cls)}</div></div><div class="pppw">${esc(p.power)}</div><button type="button" class="ppedit" data-ppe="${i}" title="Edit">✏️</button>${i<B0?`<button type="button" class="ppedit ppx" data-ppx="${i}" title="Move to bench" aria-label="Move to bench">✕</button>`:`<button type="button" class="ppedit ppx" data-ppd="${i}" title="Remove from the planner" aria-label="Remove from the planner">${armedD===i?"Remove?":"✕"}</button>`}</div>`:`<div class="ppempty">+ add player</div>`;
+  const inner=p?`<div class="ppcard" data-ppi="${i}" data-pid="${id}" style="--c:${COLN[cnorm(p.cls)]||"#888"}"><div class="ppinfo"><div class="ppname">${esc(p.name)}</div><div class="ppcls">${esc(p.cls)}</div></div><div class="pppw">${esc(p.power)}</div><button type="button" class="ppedit" data-ppe="${i}" title="Edit" aria-label="Edit"><svg class="bi only" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>${i<B0?`<button type="button" class="ppedit ppx" data-ppx="${i}" title="Move to bench" aria-label="Move to bench">✕</button>`:`<button type="button" class="ppedit ppx" data-ppd="${i}" title="Remove from the planner" aria-label="Remove from the planner">${armedD===i?"Remove?":"✕"}</button>`}</div>`:`<div class="ppempty">+ add player</div>`;
   return `<div class="ppslot${sel===i?" sel":""}" data-pps="${i}">${i<B0?`<div class="pprole">${roleSel(i)}</div>`:""}${inner}</div>`}
 function stats(f){let sum=0,n=0,u=0;for(let i=f;i<f+5;i++){const p=S.slots[i]&&S.players[S.slots[i]];if(!p)continue;const m=/^(\d+(?:\.\d+)?)k?$/i.exec(String(p.power).trim());if(m){sum+=parseFloat(m[1]);n++}else u++}const r=x=>(Math.round(x*10)/10).toLocaleString();return"Total "+r(sum)+"k · Avg "+(n?r(sum/n)+"k":"–")+(u?" · "+u+" unknown":"")}
 function fitBench(){let moved=false;{const b=S.slots.slice(B0).filter(Boolean);for(let i=B0;i<S.slots.length;i++){const v=b[i-B0]||null;if(S.slots[i]!==v){S.slots[i]=v;moved=true}}}let filled=0,last=B0-1;for(let i=B0;i<S.slots.length;i++)if(S.slots[i]){filled++;last=i}
   let t=Math.max(N-B0,filled+1,last-(B0-1));if(t%2)t++;t+=B0;const before=S.slots.length;
   while(S.slots.length<t)S.slots.push(null);S.slots.length=t;return moved||S.slots.length!==before}
 function vis(){return S.force?2:1}
-function render(){const flipB=flipSnap(),numB=window.numSnap?window.numSnap():null;if(fitBench())save();let h="";for(let n=0;n<vis();n++){const f=n*5;h+=`<div class="card ppp"><h2>Party ${n+1}</h2><div class="ppst">${stats(f)}</div>`;for(let i=f;i<f+5;i++)h+=slotH(i);h+=`<div class="ppfoot"><button type="button" class="g" data-ppclr="${n}">\uD83E\uDDF9 Clear party</button></div></div>`}$("ppgrid").innerHTML=h;let b="";for(let i=B0;i<S.slots.length;i++)b+=slotH(i);$("ppbench").innerHTML=b;
+function render(){const flipB=flipSnap(),numB=window.numSnap?window.numSnap():null;if(fitBench())save();let h="";for(let n=0;n<vis();n++){const f=n*5;h+=`<div class="card ppp"><h2>Party ${n+1}</h2><div class="ppst">${stats(f)}</div>`;for(let i=f;i<f+5;i++)h+=slotH(i);h+=`<div class="ppfoot"><button type="button" class="g" data-ppclr="${n}"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>Clear party</button></div></div>`}$("ppgrid").innerHTML=h;let b="";for(let i=B0;i<S.slots.length;i++)b+=slotH(i);$("ppbench").innerHTML=b;
   $("pptitle").textContent=S.force?"Raid Planner":"Party Planner";$("ppforce").setAttribute("aria-checked",S.force?"true":"false");$("ppl0").style.color=S.force?"":"var(--tx)";$("ppl1").style.color=S.force?"var(--tx)":"";
   let hc=0;if(!S.force)for(let i=5;i<B0;i++)if(S.slots[i])hc++;$("pphid").textContent=hc?hc+" player"+(hc===1?"":"s")+" in Party 2 hidden":"";flipPlay(flipB);if(numB)window.numApply(numB)}
 function clearParty(n){let moved=0;armedD=null;for(let i=n*5;i<n*5+5;i++){const id=S.slots[i];if(!id)continue;let j=S.slots.indexOf(null,B0);if(j<0){S.slots.push(null);j=S.slots.length-1}S.slots[j]=id;S.slots[i]=null;moved++}sel=null;save();render()}
@@ -1590,7 +1628,7 @@ $("ppsave").onclick=()=>{const name=$("ppfn").value.trim();if(!name){$("ppfn").f
   if(id){const o=S.players[id];if(o.lk&&o.name.toLowerCase()===name.toLowerCase())d.lk=o.lk;S.players[id]=d}else{S.players[S.next]=d;S.slots[ed]=S.next++}save();closeEd();render()};
 $("ppdel").onclick=()=>{const id=S.slots[ed];if(id){delete S.players[id];S.slots[ed]=null}save();closeEd();render()};
 const rb=$("pprst");let armed=0;
-rb.onclick=()=>{if(armed){S=fresh();sel=null;armed=0;rb.textContent="🗑️ Reset";$("ppsn").value="";$("ppsm").textContent="";$("ppmsg").textContent="";save();render();return}armed=1;rb.textContent="⚠️ Click again to confirm";setTimeout(()=>{armed=0;rb.textContent="🗑️ Reset"},3000)};
+rb.onclick=()=>{if(armed){S=fresh();sel=null;armed=0;rb.innerHTML='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Reset';$("ppsn").value="";$("ppsm").textContent="";$("ppmsg").textContent="";save();render();return}armed=1;rb.textContent="Click again to confirm";setTimeout(()=>{armed=0;rb.innerHTML='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Reset'},3000)};
 function asText(){const ln=i=>{const p=S.slots[i]&&S.players[S.slots[i]];return(S.roles[i]+":").padEnd(7)+(p?`${p.name} (${p.power}) - ${p.cls}`:"(empty)")};let t="";for(let n=0;n<vis();n++){t+=`Party ${n+1}\n`;for(let i=n*5;i<n*5+5;i++)t+=ln(i)+"\n";t+="\n"}return t.trim()}
 $("ppcopy").onclick=async()=>{const t=asText();try{await navigator.clipboard.writeText(t);$("ppmsg").textContent="Copied";setTimeout(()=>$("ppmsg").textContent="",2000)}catch(e){$("ppout").value=t;$("pptxt").showModal();$("ppout").select()}};
 $("ppclose").onclick=()=>$("pptxt").close();
@@ -1605,12 +1643,12 @@ async function find(){
   const name=$("ppsn").value.trim(),region=rs.value,server=ss.value,b=$("ppsgo");
   if(!name){sm.textContent="Type a character name first.";$("ppsn").focus();return}
   if(!server){sm.textContent="Pick a server first.";return}
-  b.disabled=true;b.textContent="⏳ Searching...";sm.textContent="";
+  rfSet(b,"busy","Searching...");sm.textContent="";
   let j=null;
   try{j=await fetchIL(name,region,"");
     if(j&&j.matches){const x=j.matches.find(m=>String(m.serverName).toLowerCase()===server.toLowerCase());j=x?await fetchIL(name,region,x.serverId):{error:"not found"}}
     else if(j&&j.itemLevel!=null&&String(j.serverName).toLowerCase()!==server.toLowerCase())j={error:"not found"}}catch(e){j=null}
-  b.disabled=false;b.textContent="🔍 Search & add to bench";
+  rfSet(b,"idle");
   if(!(j&&j.itemLevel!=null)){sm.textContent=j&&j.error==="not found"?"No character found with that name on this server.":"Lookup failed. Try again later, or add the player by hand on the bench.";return}
   const cp=Math.round(j.combatPower||0),power=cp?(cp/1000).toFixed(1).replace(/\.0$/,"")+"k":"?",cls=j.className||"?",lk={name,region,serverId:j.serverId};
   const have=Object.keys(S.players).find(id=>S.players[id].name.toLowerCase()===name.toLowerCase());
@@ -1625,13 +1663,13 @@ async function refreshAll(){
   if(!ids.length){m.textContent="No players to refresh.";return}
   const jobs=ids.map(id=>({p:S.players[id],lk:lkFor(S.players[id])})),todo=jobs.filter(x=>x.lk),skipped=jobs.length-todo.length;
   if(!todo.length){m.textContent="None of these players have game lookup info. Add them with the search above.";return}
-  b.disabled=true;b.textContent="\u23F3 Refreshing...";m.textContent="";
+  if(b.classList.contains("rfs-busy"))return;rfSet(b,"busy","Refreshing...");m.textContent="";
   let ok=0,failed=0,changed=0;
   for(const x of todo){
     try{const j=await fetchIL(x.lk.name,x.lk.region,x.lk.serverId),cp=Math.round(j&&j.combatPower||0);
       if(cp){const pw=(cp/1000).toFixed(1).replace(/\.0$/,"")+"k";if(pw!==x.p.power)changed++;x.p.power=pw;if(!x.p.lk)x.p.lk=x.lk;if((!x.p.cls||x.p.cls==="?")&&j.className)x.p.cls=j.className;ok++}else failed++}
     catch(e){failed++}}
-  save();render();b.disabled=false;b.textContent="\uD83D\uDD04 Refresh combat power";
+  save();render();rfSet(b,failed?"no":"ok",failed?"Some failed":"Refreshed");
   m.textContent="Checked "+ok+" player"+(ok===1?"":"s")+" ("+changed+" changed)"+(failed?", "+failed+" couldn't be updated":"")+(skipped?", "+skipped+" skipped (no game lookup info)":"")+"."}
 $("pprefresh").onclick=refreshAll;
 $("ppforce").onclick=()=>{S.force=!S.force;sel=null;armedD=null;save();render()};
