@@ -426,14 +426,14 @@ h1{font-size:clamp(1.7rem,1.25rem + 1.2vw,2.2rem);font-weight:700;letter-spacing
 /* sidebar */
 .sidelbl{display:none}
 .sidehd{display:flex;align-items:center;gap:12px;font-size:1.02rem;font-weight:650;line-height:1.2;letter-spacing:-.012em;white-space:normal}
-.sidehd::before{content:"";flex:none;width:26px;height:26px;background:var(--ac);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z'/%3E%3Cpath d='M17.5 3l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z'/%3E%3Cpath d='M17.5 3l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/%3E%3C/svg%3E") center/contain no-repeat}
+.sidelogo{content:"";flex:none;width:26px;height:26px;background:var(--ac);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z'/%3E%3Cpath d='M17.5 3l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z'/%3E%3Cpath d='M17.5 3l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/%3E%3C/svg%3E") center/contain no-repeat}
 .side{background:var(--bg)}
 .pgl{border-radius:var(--r2);font-weight:550;color:var(--mu);transition:color .12s,background .12s}
 .pgl:hover{background:var(--bg);color:var(--tx)}
 .pgl[aria-current="page"]{background:var(--bg);color:var(--tx);border-color:var(--bd);box-shadow:inset 3px 0 0 var(--ac)}
 .pgsub[aria-current="page"]{box-shadow:none}
 @media (min-width:761px){.side{width:236px;padding:24px 16px;gap:4px}.sidehd{padding:4px 12px 20px}}
-@media (max-width:760px){.sidehd{padding:0 8px 0 0}.sidehd::before{width:22px;height:22px}}
+@media (max-width:760px){.sidehd{padding:0 8px 0 0}.sidelogo{width:22px;height:22px}}
 
 /* controls */
 input,select,textarea{border-radius:var(--r2);transition:border-color .12s,box-shadow .12s}
@@ -614,13 +614,18 @@ button.rfs-no{--rc:#e5484d;--hc:color-mix(in srgb,#e5484d 55%,transparent);--hv:
 button.rfs-ok,button.rfs-no{color:var(--rfc)}
 /* keep the done colours while the pointer is still on the button */
 button.rfs-ok:hover:not(:disabled),button.rfs-no:hover:not(:disabled),button.g.rfs-ok:not([data-a]):not([data-sk]):not([data-dk]):hover:not(:disabled),button.g.rfs-no:not([data-a]):not([data-sk]):not([data-dk]):hover:not(:disabled){background:color-mix(in srgb,var(--rc) 9%,transparent)!important;color:var(--rfc)!important;border-color:var(--hc)!important}
+.sidelogo{cursor:pointer;transition:transform .15s}
+.sidelogo:hover{transform:scale(1.08)}
+/* the mask clips an outline on the icon itself, so the ring goes on the header */
+.sidehd:has(.sidelogo:focus-visible){outline:2px solid var(--ac);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.sidelogo{transition:none}.sidelogo:hover{transform:none}}
 /*SKIN-END*/
 </style>
 </head>
 <body>
 <div class="shell">
 <nav class="side" aria-label="Pages"><span class="pgind" id="pgind" aria-hidden="true"></span>
-  <div class="sidehd">Daveeb's Aion 2 Stuff</div>
+  <div class="sidehd"><a class="sidelogo" href="https://github.com/leevidalone/aion2-character-tracker" target="_blank" rel="noopener noreferrer" aria-label="Open the GitHub repository (opens in a new tab)" title="View on GitHub"></a>Daveeb's Aion 2 Stuff</div>
   <div class="sidelbl">Pages</div>
   <a href="#char" class="pgl" data-pg="char"><svg class="pgi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Character Tracker</a>
   <a href="#party" class="pgl" data-pg="party"><svg class="pgi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M17.5 14.5c2.5 0 4.5 1.6 4.5 4.5"/></svg>Party Planner</a>

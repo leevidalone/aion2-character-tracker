@@ -4,6 +4,12 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-13 (Moon icon)
+--------------------------------
+- The moon icon in the top-left corner now links to the GitHub page for this
+  site and opens it in a new tab.
+
+
 2026-12-12 (Refresh buttons)
 --------------------------------
 - Refresh all, Refresh combat power (Party Planner) and the small refresh arrow
