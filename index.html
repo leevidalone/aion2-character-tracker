@@ -630,6 +630,9 @@ button.rfs-ok:hover:not(:disabled),button.rfs-no:hover:not(:disabled),button.g.r
 #ppm0:hover:not(:disabled),#ppm1:hover:not(:disabled){background:color-mix(in srgb,var(--rc) 34%,transparent)!important}
 #ppm0[aria-pressed="true"],#ppm0[aria-pressed="true"]:hover:not(:disabled){background:var(--ac)!important;color:#fff}
 #ppm1[aria-pressed="true"],#ppm1[aria-pressed="true"]:hover:not(:disabled){background:#8161ec!important;color:#fff}
+.pprf{display:inline-block;margin-right:6px;vertical-align:-3px}.pprf .bi{width:18px;height:18px;stroke-width:2.4}.pprf.busy{color:var(--mu)}.pprf.ok{color:var(--ok)}.pprf.no{color:#e5484d}
+:root[data-theme="dark"] .pprf.no{color:#ff7a7e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pprf.no{color:#ff7a7e}}
 /*SKIN-END*/
 </style>
 </head>
@@ -1584,10 +1587,13 @@ function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.players&
 let S=load(),sel=null,drag=null,ed=null,armedD=null,armT=null;
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 Object.keys(COL).forEach(k=>COLN[cnorm(k)]=COL[k]);
+const RFI={}; // per-player refresh state while "Refresh combat power" runs: busy -> ok/no for a couple of seconds
+const rfIcon=id=>RFI[id]?`<span class="pprf ${RFI[id]}" role="img" aria-label="${RFI[id]==="busy"?"Looking up":RFI[id]==="ok"?"Updated":"Lookup failed"}">${rfSvg(RFI[id]==="busy"?"go":RFI[id],RFI[id]==="busy")}</span>`:"";
+const rfMark=(id,st)=>{if(st)RFI[id]=st;else delete RFI[id];const p=S.players[id];if(p)pg.querySelectorAll(`.ppcard[data-pid="${id}"] .pppw`).forEach(e=>e.innerHTML=rfIcon(id)+esc(p.power))};
 const crown=n=>`<svg class="ppcrown ${n===1?"gold":"silver"}" viewBox="0 0 24 24" role="img" aria-label="${n===1?"Shotcaller / raid leader":"Sub shotcaller"}"><title>${n===1?"Shotcaller / raid leader":"Sub shotcaller"}</title><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.28-3.67a.5.5 0 0 1 .8.52l-2.84 10.24a1 1 0 0 1-.96.74H5.81a1 1 0 0 1-.96-.74L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.29z"/></svg>`;
 function roleSel(i){return `<select class="pprs" data-ppr="${i}" aria-label="Role">${ROLE_OPTS.map(r=>`<option${r===S.roles[i]?" selected":""}>${r}</option>`).join("")}</select>`}
 function slotH(i){const id=S.slots[i],p=id&&S.players[id];
-  const inner=p?`<div class="ppcard" data-ppi="${i}" data-pid="${id}" style="--c:${COLN[cnorm(p.cls)]||"#888"}">${p.ld?crown(p.ld):""}<div class="ppinfo"><div class="ppnrow"><div class="ppname">${esc(p.name)}</div>${p.note?`<span class="ppnote" tabindex="0" data-note="${esc(p.note)}" aria-label="Note: ${esc(p.note)}">*</span>`:""}</div><div class="ppcls">${esc(p.cls)}</div></div><div class="pppw">${esc(p.power)}</div><button type="button" class="ppedit" data-ppe="${i}" title="Edit" aria-label="Edit"><svg class="bi only" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>${i<B0?`<button type="button" class="ppedit ppx" data-ppx="${i}" title="Move to bench" aria-label="Move to bench">✕</button>`:`<button type="button" class="ppedit ppx" data-ppd="${i}" title="Remove from the planner" aria-label="Remove from the planner">${armedD===i?"Remove?":"✕"}</button>`}</div>`:`<div class="ppempty">+ add player</div>`;
+  const inner=p?`<div class="ppcard" data-ppi="${i}" data-pid="${id}" style="--c:${COLN[cnorm(p.cls)]||"#888"}">${p.ld?crown(p.ld):""}<div class="ppinfo"><div class="ppnrow"><div class="ppname">${esc(p.name)}</div>${p.note?`<span class="ppnote" tabindex="0" data-note="${esc(p.note)}" aria-label="Note: ${esc(p.note)}">*</span>`:""}</div><div class="ppcls">${esc(p.cls)}</div></div><div class="pppw">${rfIcon(id)}${esc(p.power)}</div><button type="button" class="ppedit" data-ppe="${i}" title="Edit" aria-label="Edit"><svg class="bi only" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>${i<B0?`<button type="button" class="ppedit ppx" data-ppx="${i}" title="Move to bench" aria-label="Move to bench">✕</button>`:`<button type="button" class="ppedit ppx" data-ppd="${i}" title="Remove from the planner" aria-label="Remove from the planner">${armedD===i?"Remove?":"✕"}</button>`}</div>`:`<div class="ppempty">+ add player</div>`;
   return `<div class="ppslot${sel===i?" sel":""}" data-pps="${i}">${i<B0?`<div class="pprole">${roleSel(i)}</div>`:""}${inner}</div>`}
 function stats(f){let sum=0,n=0,u=0;for(let i=f;i<f+5;i++){const p=S.slots[i]&&S.players[S.slots[i]];if(!p)continue;const m=/^(\d+(?:\.\d+)?)k?$/i.exec(String(p.power).trim());if(m){sum+=parseFloat(m[1]);n++}else u++}const r=x=>(Math.round(x*10)/10).toLocaleString();return"Total "+r(sum)+"k · Avg "+(n?r(sum/n)+"k":"–")+(u?" · "+u+" unknown":"")}
 function fitBench(){let moved=false;{const b=S.slots.slice(B0).filter(Boolean);for(let i=B0;i<S.slots.length;i++){const v=b[i-B0]||null;if(S.slots[i]!==v){S.slots[i]=v;moved=true}}}let filled=0,last=B0-1;for(let i=B0;i<S.slots.length;i++)if(S.slots[i]){filled++;last=i}
@@ -1705,14 +1711,15 @@ function lkFor(p){if(p.lk)return p.lk;const c=(typeof chars!=="undefined"?chars:
 async function refreshAll(){
   const b=$("pprefresh"),m=$("ppmsg"),ids=[...new Set(S.slots.filter(Boolean))];
   if(!ids.length){m.textContent="No players to refresh.";return}
-  const jobs=ids.map(id=>({p:S.players[id],lk:lkFor(S.players[id])})),todo=jobs.filter(x=>x.lk),skipped=jobs.length-todo.length;
+  const jobs=ids.map(id=>({id,p:S.players[id],lk:lkFor(S.players[id])})),todo=jobs.filter(x=>x.lk),skipped=jobs.length-todo.length;
   if(!todo.length){m.textContent="None of these players have game lookup info. Add them with the search above.";return}
-  if(b.classList.contains("rfs-busy"))return;rfSet(b,"busy","Refreshing...");m.textContent="";
+  if(b.classList.contains("rfs-busy"))return;rfSet(b,"busy","Refreshing...");m.textContent="";todo.forEach(x=>rfMark(x.id,"busy"));
   let ok=0,failed=0,changed=0;
   for(const x of todo){
     try{const j=await fetchIL(x.lk.name,x.lk.region,x.lk.serverId),cp=Math.round(j&&j.combatPower||0);
-      if(cp){const pw=(cp/1000).toFixed(1).replace(/\.0$/,"")+"k";if(pw!==x.p.power)changed++;x.p.power=pw;if(!x.p.lk)x.p.lk=x.lk;if((!x.p.cls||x.p.cls==="?")&&j.className)x.p.cls=j.className;ok++}else failed++}
-    catch(e){failed++}}
+      if(cp){const pw=(cp/1000).toFixed(1).replace(/\.0$/,"")+"k";if(pw!==x.p.power)changed++;x.p.power=pw;if(!x.p.lk)x.p.lk=x.lk;if((!x.p.cls||x.p.cls==="?")&&j.className)x.p.cls=j.className;ok++;rfMark(x.id,"ok")}else{failed++;rfMark(x.id,"no")}}
+    catch(e){failed++;rfMark(x.id,"no")}
+    setTimeout(()=>rfMark(x.id),2500)}
   save();render();rfSet(b,failed?"no":"ok",failed?"Some failed":"Refreshed");
   m.textContent="Checked "+ok+" player"+(ok===1?"":"s")+" ("+changed+" changed)"+(failed?", "+failed+" couldn't be updated":"")+(skipped?", "+skipped+" skipped (no game lookup info)":"")+"."}
 $("pprefresh").onclick=refreshAll;

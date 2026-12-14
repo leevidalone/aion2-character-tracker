@@ -4,6 +4,14 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-15 (Refresh status icons)
+--------------------------------
+- Party Planner > Refresh combat power: each player now shows a spinning icon
+  next to their combat power while they are being looked up, then a green tick
+  for a couple of seconds when it is done (a red cross if the lookup failed).
+  Each player updates as soon as their own lookup finishes.
+
+
 2026-12-15 (Party / Raid selector, edit dialog)
 --------------------------------
 - Party Planner: the Party / Raid switch is now a two-part selector with a
