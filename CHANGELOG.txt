@@ -4,6 +4,12 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-14 (Chalice of Vigor)
+--------------------------------
+- Ranger > Arcana > Chalice of Vigor: the card sub skills are now Deadshot 3,
+  Gale Arrow 1, Tempest Shot 2 and Drill Dart 2 (Deadshot replaces Focused Eye).
+
+
 2026-12-13 (Moon icon)
 --------------------------------
 - The moon icon in the top-left corner now links to the GitHub page for this
