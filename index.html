@@ -622,7 +622,10 @@ button.rfs-ok:hover:not(:disabled),button.rfs-no:hover:not(:disabled),button.g.r
 .ppcard{position:relative}.ppcrown{position:absolute;top:-13px;left:-11px;width:27px;height:27px;stroke:var(--card);stroke-width:1.5;stroke-linejoin:round;paint-order:stroke;transform:rotate(-14deg);pointer-events:none}
 .ppcrown.gold{fill:#f5b301}.ppcrown.silver{fill:#aab5c2}
 #ppmodal .ppbox select{width:100%}
-.ppname{display:flex}.ppnm{min-width:0;overflow:hidden;text-overflow:ellipsis}.ppnote{flex:none;margin-left:2px;color:#f5b301;cursor:help}
+.ppnrow{display:flex;align-items:baseline;min-width:0}.ppnrow .ppname{flex:0 1 auto;min-width:0}
+.ppnote{position:relative;flex:none;margin-left:1px;padding:0 2px;color:#f5b301;font-size:1.3rem;font-weight:700;line-height:1;cursor:help;outline-offset:1px}
+.ppnote::after{content:attr(data-note);display:none;position:absolute;left:-6px;top:100%;z-index:30;width:max-content;max-width:min(240px,70vw);padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);box-shadow:0 4px 14px rgba(0,0,0,.35);font-size:.85rem;font-weight:400;line-height:1.3;white-space:normal;text-align:left;pointer-events:none}
+.ppnote:hover::after,.ppnote:focus::after{display:block}
 /*SKIN-END*/
 </style>
 </head>
@@ -1078,7 +1081,7 @@ button.rfs-ok:hover:not(:disabled),button.rfs-no:hover:not(:disabled),button.g.r
     <label>Name</label><input id="ppfn" maxlength="30">
     <label>Power (e.g. 211k)</label><input id="ppfp" maxlength="10">
     <label>Class</label><input id="ppfc" list="ppcl" maxlength="20">
-    <label>Note (shows a * after the name)</label><input id="ppfno" maxlength="80" placeholder="e.g. not 100% on joining">
+    <label>Note (shows a * after the name)</label><input id="ppfno" maxlength="80" placeholder="Note">
     <label>Raid role</label><select id="ppfl"><option value="0">None</option><option value="1">Shotcaller / raid leader (gold crown)</option><option value="2">Sub shotcaller (silver crown)</option></select>
     <datalist id="ppcl"><option>Templar<option>Gladiator<option>Ranger<option>Sorcerer<option>Spiritmaster<option>Chanter<option>Cleric<option>Assassin</datalist>
     <div class="row" style="margin-top:16px;justify-content:flex-end"><button type="button" class="del" id="ppdel"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</button><button type="button" class="g" id="ppcan"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Cancel</button><button type="button" id="ppsave"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>Save</button></div></div></dialog>
@@ -1580,7 +1583,7 @@ Object.keys(COL).forEach(k=>COLN[cnorm(k)]=COL[k]);
 const crown=n=>`<svg class="ppcrown ${n===1?"gold":"silver"}" viewBox="0 0 24 24" role="img" aria-label="${n===1?"Shotcaller / raid leader":"Sub shotcaller"}"><title>${n===1?"Shotcaller / raid leader":"Sub shotcaller"}</title><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.28-3.67a.5.5 0 0 1 .8.52l-2.84 10.24a1 1 0 0 1-.96.74H5.81a1 1 0 0 1-.96-.74L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.29z"/></svg>`;
 function roleSel(i){return `<select class="pprs" data-ppr="${i}" aria-label="Role">${ROLE_OPTS.map(r=>`<option${r===S.roles[i]?" selected":""}>${r}</option>`).join("")}</select>`}
 function slotH(i){const id=S.slots[i],p=id&&S.players[id];
-  const inner=p?`<div class="ppcard" data-ppi="${i}" data-pid="${id}" style="--c:${COLN[cnorm(p.cls)]||"#888"}">${p.ld?crown(p.ld):""}<div class="ppinfo"><div class="ppname"><span class="ppnm">${esc(p.name)}</span>${p.note?`<span class="ppnote" title="${esc(p.note)}">*</span>`:""}</div><div class="ppcls">${esc(p.cls)}</div></div><div class="pppw">${esc(p.power)}</div><button type="button" class="ppedit" data-ppe="${i}" title="Edit" aria-label="Edit"><svg class="bi only" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>${i<B0?`<button type="button" class="ppedit ppx" data-ppx="${i}" title="Move to bench" aria-label="Move to bench">✕</button>`:`<button type="button" class="ppedit ppx" data-ppd="${i}" title="Remove from the planner" aria-label="Remove from the planner">${armedD===i?"Remove?":"✕"}</button>`}</div>`:`<div class="ppempty">+ add player</div>`;
+  const inner=p?`<div class="ppcard" data-ppi="${i}" data-pid="${id}" style="--c:${COLN[cnorm(p.cls)]||"#888"}">${p.ld?crown(p.ld):""}<div class="ppinfo"><div class="ppnrow"><div class="ppname">${esc(p.name)}</div>${p.note?`<span class="ppnote" tabindex="0" data-note="${esc(p.note)}" aria-label="Note: ${esc(p.note)}">*</span>`:""}</div><div class="ppcls">${esc(p.cls)}</div></div><div class="pppw">${esc(p.power)}</div><button type="button" class="ppedit" data-ppe="${i}" title="Edit" aria-label="Edit"><svg class="bi only" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>${i<B0?`<button type="button" class="ppedit ppx" data-ppx="${i}" title="Move to bench" aria-label="Move to bench">✕</button>`:`<button type="button" class="ppedit ppx" data-ppd="${i}" title="Remove from the planner" aria-label="Remove from the planner">${armedD===i?"Remove?":"✕"}</button>`}</div>`:`<div class="ppempty">+ add player</div>`;
   return `<div class="ppslot${sel===i?" sel":""}" data-pps="${i}">${i<B0?`<div class="pprole">${roleSel(i)}</div>`:""}${inner}</div>`}
 function stats(f){let sum=0,n=0,u=0;for(let i=f;i<f+5;i++){const p=S.slots[i]&&S.players[S.slots[i]];if(!p)continue;const m=/^(\d+(?:\.\d+)?)k?$/i.exec(String(p.power).trim());if(m){sum+=parseFloat(m[1]);n++}else u++}const r=x=>(Math.round(x*10)/10).toLocaleString();return"Total "+r(sum)+"k · Avg "+(n?r(sum/n)+"k":"–")+(u?" · "+u+" unknown":"")}
 function fitBench(){let moved=false;{const b=S.slots.slice(B0).filter(Boolean);for(let i=B0;i<S.slots.length;i++){const v=b[i-B0]||null;if(S.slots[i]!==v){S.slots[i]=v;moved=true}}}let filled=0,last=B0-1;for(let i=B0;i<S.slots.length;i++)if(S.slots[i]){filled++;last=i}
@@ -1597,7 +1600,7 @@ function swap(a,b){armedD=null;[S.slots[a],S.slots[b]]=[S.slots[b],S.slots[a]];s
 const pg=$("pg-party");
 pg.addEventListener("change",e=>{const r=e.target.closest("[data-ppr]");if(!r)return;S.roles[+r.dataset.ppr]=r.value;save()});
 pg.addEventListener("click",e=>{
-  if(e.target.closest("[data-ppr]"))return;
+  if(e.target.closest("[data-ppr],.ppnote"))return;
   const cl=e.target.closest("[data-ppclr]");if(cl){clearParty(+cl.dataset.ppclr);return}
   const db=e.target.closest("[data-ppd]");if(db){e.stopPropagation();const i=+db.dataset.ppd;clearTimeout(armT);if(armedD===i){armedD=null;removeBench(i)}else{armedD=i;armT=setTimeout(()=>{armedD=null;render()},3000);render()}return}
   const xb=e.target.closest("[data-ppx]");if(xb){e.stopPropagation();toBench(+xb.dataset.ppx);return}
@@ -1641,7 +1644,7 @@ function dEnd(e){const g=dg;if(!g||(e&&e.pointerId!==g.id))return;
   justDragged=true;setTimeout(()=>justDragged=false,60);
   pg.classList.remove("ppdrag");dAbort();
   if(to!==null&&to!==g.from)swap(g.from,to);else render()}
-pg.addEventListener("pointerdown",e=>{if(dg||e.button>0||e.target.closest("button,select,input,textarea,a"))return;
+pg.addEventListener("pointerdown",e=>{if(dg||e.button>0||e.target.closest("button,select,input,textarea,a,.ppnote"))return;
   const card=e.target.closest(".ppcard");if(!card)return;
   const g={card,from:+card.dataset.ppi,id:e.pointerId,type:e.pointerType,x0:e.clientX,y0:e.clientY,cx:e.clientX,cy:e.clientY,sy0:window.scrollY,active:false};dg=g;
   if(e.pointerType==="touch")g.timer=setTimeout(()=>{if(dg===g&&!g.active)beginDrag(g)},220);
@@ -1676,8 +1679,8 @@ function saveF(){try{localStorage.setItem(SK,JSON.stringify({region:rs.value,fac
  fillSrv();if(x&&(SRVL[rs.value]||[]).includes(x.server)&&inF(x.server,fs.value))ss.value=x.server}
 rs.onchange=()=>{fillSrv();saveF()};fs.onchange=()=>{fillSrv();saveF()};ss.onchange=saveF;
 async function find(){
-  const name=$("ppsn").value.trim(),region=rs.value,server=ss.value,b=$("ppsgo");
-  if(!name){sm.textContent="Type a character name first.";$("ppsn").focus();return}
+  const typed=$("ppsn").value.trim(),region=rs.value,server=ss.value,b=$("ppsgo");let name=typed;
+  if(!typed){sm.textContent="Type a character name first.";$("ppsn").focus();return}
   if(!server){sm.textContent="Pick a server first.";return}
   rfSet(b,"busy","Searching...");sm.textContent="";
   let j=null;
@@ -1686,9 +1689,10 @@ async function find(){
     else if(j&&j.itemLevel!=null&&String(j.serverName).toLowerCase()!==server.toLowerCase())j={error:"not found"}}catch(e){j=null}
   rfSet(b,"idle");
   if(!(j&&j.itemLevel!=null)){sm.textContent=j&&j.error==="not found"?"No character found with that name on this server.":"Lookup failed. Try again later, or add the player by hand on the bench.";return}
+  name=j.name||typed; // the game's own capitalisation, not what was typed
   const cp=Math.round(j.combatPower||0),power=cp?(cp/1000).toFixed(1).replace(/\.0$/,"")+"k":"?",cls=j.className||"?",lk={name,region,serverId:j.serverId};
   const have=Object.keys(S.players).find(id=>S.players[id].name.toLowerCase()===name.toLowerCase());
-  if(have){S.players[have]={...S.players[have],power,cls,lk};save();render();sm.textContent=name+" is already in the planner. Updated to "+cls+", "+power+".";$("ppsn").value="";return}
+  if(have){S.players[have]={...S.players[have],name,power,cls,lk};save();render();sm.textContent=name+" is already in the planner. Updated to "+cls+", "+power+".";$("ppsn").value="";return}
   let slot=-1;for(let i=B0;i<S.slots.length;i++)if(!S.slots[i]){slot=i;break}
   if(slot<0){sm.textContent="The bench is full. Delete a bench player first.";return}
   S.players[S.next]={name,power,cls,lk};S.slots[slot]=S.next++;save();render();

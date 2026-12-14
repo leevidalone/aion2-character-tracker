@@ -4,6 +4,17 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-15 (Note hover, name capitalisation)
+--------------------------------
+- Party Planner: hovering the * on a player (or tapping it on a phone) now shows
+  the note straight away in a popup. The * is also bigger, and the note box
+  placeholder now just says "Note".
+- Party Planner > Find a character: the name added to the bench now uses the
+  game's own capitalisation (searching "zedd" adds "Zedd"). Searching a player
+  who is already in the planner fixes their name too, and keeps their crown and
+  note.
+
+
 2026-12-15 (Player notes)
 --------------------------------
 - Party Planner: new Note field in the edit player dialog. A player with a note
