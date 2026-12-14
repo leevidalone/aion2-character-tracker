@@ -619,6 +619,9 @@ button.rfs-ok:hover:not(:disabled),button.rfs-no:hover:not(:disabled),button.g.r
 /* the mask clips an outline on the icon itself, so the ring goes on the header */
 .sidehd:has(.sidelogo:focus-visible){outline:2px solid var(--ac);outline-offset:2px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){.sidelogo{transition:none}.sidelogo:hover{transform:none}}
+.ppcard{position:relative}.ppcrown{position:absolute;top:-13px;left:-11px;width:27px;height:27px;stroke:var(--card);stroke-width:1.5;stroke-linejoin:round;paint-order:stroke;transform:rotate(-14deg);pointer-events:none}
+.ppcrown.gold{fill:#f5b301}.ppcrown.silver{fill:#aab5c2}
+#ppmodal .ppbox select{width:100%}
 /*SKIN-END*/
 </style>
 </head>
@@ -1074,6 +1077,7 @@ button.rfs-ok:hover:not(:disabled),button.rfs-no:hover:not(:disabled),button.g.r
     <label>Name</label><input id="ppfn" maxlength="30">
     <label>Power (e.g. 211k)</label><input id="ppfp" maxlength="10">
     <label>Class</label><input id="ppfc" list="ppcl" maxlength="20">
+    <label>Raid role</label><select id="ppfl"><option value="0">None</option><option value="1">Shotcaller / raid leader (gold crown)</option><option value="2">Sub shotcaller (silver crown)</option></select>
     <datalist id="ppcl"><option>Templar<option>Gladiator<option>Ranger<option>Sorcerer<option>Spiritmaster<option>Chanter<option>Cleric<option>Assassin</datalist>
     <div class="row" style="margin-top:16px;justify-content:flex-end"><button type="button" class="del" id="ppdel"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</button><button type="button" class="g" id="ppcan"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Cancel</button><button type="button" id="ppsave"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>Save</button></div></div></dialog>
   <dialog id="pptxt"><b>Copy this</b><textarea id="ppout" readonly></textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button type="button" id="ppclose"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Close</button></div></dialog>
@@ -1571,9 +1575,10 @@ function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.players&
 let S=load(),sel=null,drag=null,ed=null,armedD=null,armT=null;
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 Object.keys(COL).forEach(k=>COLN[cnorm(k)]=COL[k]);
+const crown=n=>`<svg class="ppcrown ${n===1?"gold":"silver"}" viewBox="0 0 24 24" role="img" aria-label="${n===1?"Shotcaller / raid leader":"Sub shotcaller"}"><title>${n===1?"Shotcaller / raid leader":"Sub shotcaller"}</title><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.28-3.67a.5.5 0 0 1 .8.52l-2.84 10.24a1 1 0 0 1-.96.74H5.81a1 1 0 0 1-.96-.74L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.29z"/><path d="M5 21h14"/></svg>`;
 function roleSel(i){return `<select class="pprs" data-ppr="${i}" aria-label="Role">${ROLE_OPTS.map(r=>`<option${r===S.roles[i]?" selected":""}>${r}</option>`).join("")}</select>`}
 function slotH(i){const id=S.slots[i],p=id&&S.players[id];
-  const inner=p?`<div class="ppcard" data-ppi="${i}" data-pid="${id}" style="--c:${COLN[cnorm(p.cls)]||"#888"}"><div class="ppinfo"><div class="ppname">${esc(p.name)}</div><div class="ppcls">${esc(p.cls)}</div></div><div class="pppw">${esc(p.power)}</div><button type="button" class="ppedit" data-ppe="${i}" title="Edit" aria-label="Edit"><svg class="bi only" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>${i<B0?`<button type="button" class="ppedit ppx" data-ppx="${i}" title="Move to bench" aria-label="Move to bench">✕</button>`:`<button type="button" class="ppedit ppx" data-ppd="${i}" title="Remove from the planner" aria-label="Remove from the planner">${armedD===i?"Remove?":"✕"}</button>`}</div>`:`<div class="ppempty">+ add player</div>`;
+  const inner=p?`<div class="ppcard" data-ppi="${i}" data-pid="${id}" style="--c:${COLN[cnorm(p.cls)]||"#888"}">${p.ld?crown(p.ld):""}<div class="ppinfo"><div class="ppname">${esc(p.name)}</div><div class="ppcls">${esc(p.cls)}</div></div><div class="pppw">${esc(p.power)}</div><button type="button" class="ppedit" data-ppe="${i}" title="Edit" aria-label="Edit"><svg class="bi only" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>${i<B0?`<button type="button" class="ppedit ppx" data-ppx="${i}" title="Move to bench" aria-label="Move to bench">✕</button>`:`<button type="button" class="ppedit ppx" data-ppd="${i}" title="Remove from the planner" aria-label="Remove from the planner">${armedD===i?"Remove?":"✕"}</button>`}</div>`:`<div class="ppempty">+ add player</div>`;
   return `<div class="ppslot${sel===i?" sel":""}" data-pps="${i}">${i<B0?`<div class="pprole">${roleSel(i)}</div>`:""}${inner}</div>`}
 function stats(f){let sum=0,n=0,u=0;for(let i=f;i<f+5;i++){const p=S.slots[i]&&S.players[S.slots[i]];if(!p)continue;const m=/^(\d+(?:\.\d+)?)k?$/i.exec(String(p.power).trim());if(m){sum+=parseFloat(m[1]);n++}else u++}const r=x=>(Math.round(x*10)/10).toLocaleString();return"Total "+r(sum)+"k · Avg "+(n?r(sum/n)+"k":"–")+(u?" · "+u+" unknown":"")}
 function fitBench(){let moved=false;{const b=S.slots.slice(B0).filter(Boolean);for(let i=B0;i<S.slots.length;i++){const v=b[i-B0]||null;if(S.slots[i]!==v){S.slots[i]=v;moved=true}}}let filled=0,last=B0-1;for(let i=B0;i<S.slots.length;i++)if(S.slots[i]){filled++;last=i}
@@ -1642,16 +1647,17 @@ pg.addEventListener("pointerdown",e=>{if(dg||e.button>0||e.target.closest("butto
 pg.addEventListener("click",e=>{if(justDragged){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dg&&dg.active){dg.over=null;dEnd({pointerId:dg.id,type:"pointercancel"})}});
 pg.addEventListener("contextmenu",e=>{if(dg&&dg.active)e.preventDefault()});
-function openEd(i){ed=i;const p=S.slots[i]&&S.players[S.slots[i]];$("ppmt").textContent=p?"Edit player":"Add player";$("ppfn").value=p?p.name:"";$("ppfp").value=p?p.power:"";$("ppfc").value=p?p.cls:"";$("ppdel").style.display=p?"":"none";$("ppmodal").showModal();$("ppfn").focus()}
+function openEd(i){ed=i;const p=S.slots[i]&&S.players[S.slots[i]];$("ppmt").textContent=p?"Edit player":"Add player";$("ppfn").value=p?p.name:"";$("ppfp").value=p?p.power:"";$("ppfc").value=p?p.cls:"";$("ppfl").value=p&&p.ld?p.ld:0;$("ppdel").style.display=p?"":"none";$("ppmodal").showModal();$("ppfn").focus()}
 function closeEd(){$("ppmodal").close();ed=null}
 $("ppcan").onclick=closeEd;
 $("ppsave").onclick=()=>{const name=$("ppfn").value.trim();if(!name){$("ppfn").focus();return}
-  const d={name,power:$("ppfp").value.trim()||"?",cls:$("ppfc").value.trim()||"?"},id=S.slots[ed];
+  const d={name,power:$("ppfp").value.trim()||"?",cls:$("ppfc").value.trim()||"?"},id=S.slots[ed],ld=+$("ppfl").value;
+  if(ld){d.ld=ld;for(const k in S.players)if(S.players[k].ld===ld)delete S.players[k].ld} // one gold and one silver crown at a time
   if(id){const o=S.players[id];if(o.lk&&o.name.toLowerCase()===name.toLowerCase())d.lk=o.lk;S.players[id]=d}else{S.players[S.next]=d;S.slots[ed]=S.next++}save();closeEd();render()};
 $("ppdel").onclick=()=>{const id=S.slots[ed];if(id){delete S.players[id];S.slots[ed]=null}save();closeEd();render()};
 const rb=$("pprst");let armed=0;
 rb.onclick=()=>{if(armed){S=fresh();sel=null;armed=0;rb.innerHTML='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Reset';$("ppsn").value="";$("ppsm").textContent="";$("ppmsg").textContent="";save();render();return}armed=1;rb.textContent="Click again to confirm";setTimeout(()=>{armed=0;rb.innerHTML='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Reset'},3000)};
-function asText(){const ln=i=>{const p=S.slots[i]&&S.players[S.slots[i]];return(S.roles[i]+":").padEnd(7)+(p?`${p.name} (${p.power}) - ${p.cls}`:"(empty)")};let t="";for(let n=0;n<vis();n++){t+=`Party ${n+1}\n`;for(let i=n*5;i<n*5+5;i++)t+=ln(i)+"\n";t+="\n"}return t.trim()}
+function asText(){const ln=i=>{const p=S.slots[i]&&S.players[S.slots[i]];return(S.roles[i]+":").padEnd(7)+(p?`${p.ld===1?"[Lead] ":p.ld===2?"[Sub lead] ":""}${p.name} (${p.power}) - ${p.cls}`:"(empty)")};let t="";for(let n=0;n<vis();n++){t+=`Party ${n+1}\n`;for(let i=n*5;i<n*5+5;i++)t+=ln(i)+"\n";t+="\n"}return t.trim()}
 $("ppcopy").onclick=async()=>{const t=asText();try{await navigator.clipboard.writeText(t);$("ppmsg").textContent="Copied";setTimeout(()=>$("ppmsg").textContent="",2000)}catch(e){$("ppout").value=t;$("pptxt").showModal();$("ppout").select()}};
 $("ppclose").onclick=()=>$("pptxt").close();
 const SK=K+"-find",rs=$("ppsr"),fs=$("ppsf"),ss=$("ppss"),sm=$("ppsm");

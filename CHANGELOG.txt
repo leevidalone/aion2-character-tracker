@@ -4,6 +4,14 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-15 (Raid role crowns)
+--------------------------------
+- Party Planner: new "Raid role" dropdown in the edit player dialog. Pick
+  Shotcaller / raid leader for a gold crown or Sub shotcaller for a silver
+  crown, shown on the corner of that player's card. Only one of each at a time.
+- Party Planner > Copy as text: marks them as [Lead] and [Sub lead].
+
+
 2026-12-14 (Ludra, faction filter)
 --------------------------------
 - Characters: new Ludra counter (1/1 per week) on characters at item level 2,800+.
