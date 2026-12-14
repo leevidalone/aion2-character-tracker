@@ -4,6 +4,20 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-14 (Ludra, faction filter)
+--------------------------------
+- Characters: new Ludra counter (1/1 per week) on characters at item level 2,800+.
+  Claim buttons for 40 energy (and 80 with membership) use up the weekly entry,
+  then hide until the weekly reset. A blue +1 adds a charged Ludra run, which
+  lets you claim again. The pop-up card has the same Ludra controls.
+- Characters: when Nightmare Tickets is hidden, Ludra takes its spot on the card;
+  when only Ascension Trial is hidden, Ludra takes the Ascension spot.
+- Party Planner: new Faction dropdown (Elyos / Asmodian) next to Region, and the
+  Server list only shows servers for the chosen faction.
+- Ranger > Arcana: added a note that the skills on the cards are interchangeable,
+  so you can pick whichever ones you still need to bring to level 20.
+
+
 2026-12-14 (Chalice of Vigor)
 --------------------------------
 - Ranger > Arcana > Chalice of Vigor: the card sub skills are now Deadshot 3,
