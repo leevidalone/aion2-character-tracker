@@ -4,6 +4,17 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-15 (Party / Raid selector, edit dialog)
+--------------------------------
+- Party Planner: the Party / Raid switch is now a two-part selector with a
+  diagonal split (indigo for Party, violet for Raid), placed first in the
+  button row beside Copy as text and Refresh combat power. The mode you are in
+  is shown solid.
+- Party Planner > edit player: the Raid role dropdown now reads None / Main Shot
+  Caller / Sub Shot Caller. Cancel is now a small X (exit) button at the top
+  right. Save (now green) and Delete sit side by side on the right.
+
+
 2026-12-15 (Note hover, name capitalisation)
 --------------------------------
 - Party Planner: hovering the * on a player (or tapping it on a phone) now shows

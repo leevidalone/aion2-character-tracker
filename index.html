@@ -371,11 +371,6 @@ button:hover:not(:disabled){background:var(--hc)!important;color:#fff!important;
 button.ppedit{padding:4px 8px;font-size:.85rem;background:transparent;border:0;color:var(--mu)}
 #pprst{background:#e5484d!important;color:#fff!important;border-color:#e5484d!important}#pprst:hover:not(:disabled){background:#c93a3f!important;border-color:#c93a3f!important}
 button.ppx{background:#e5484d!important;color:#fff!important;border-color:#e5484d!important;font-weight:700}button.ppx:hover:not(:disabled){background:#c93a3f!important;border-color:#c93a3f!important}
-.ppsw{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mu)}
-button.ppsws{position:relative;width:46px;height:26px;padding:0;border-radius:13px;border:1px solid var(--bd)!important;background:var(--bg)!important;cursor:pointer}
-button.ppsws::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--mu);transition:left .15s}
-button.ppsws[aria-checked="true"]{background:var(--ac)!important;border-color:var(--ac)!important}
-button.ppsws[aria-checked="true"]::after{left:23px;background:#fff}
 .ppfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
 .ppsrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ppsrow input{flex:2 1 160px}.ppsrow select{flex:1 1 140px;min-width:0}
 .ppbench.card{margin:16px 0 0}.ppbench h2{font-size:1.05rem;margin:0 0 12px}.ppbg{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
@@ -567,7 +562,7 @@ button.g{--rc:var(--tx);--hc:var(--bd)}
 button:hover:not(:disabled){background:var(--hv,var(--hc))!important;border-color:var(--hv,var(--hc))!important}
 button.g:not([data-a]):not([data-sk]):not([data-dk]):hover:not(:disabled){background:var(--bg)!important;color:var(--ac)!important;border-color:var(--ac)!important}
 button[data-a="adj"][data-d="-1"],button[data-sk][data-d="-1"],button[data-sk][data-d="all"],button[data-dk][data-d="-1"],button.del:not(#bki),button.hard,button[data-a="useall"]{--rc:#e5484d;--hc:color-mix(in srgb,#e5484d 55%,transparent);--hv:#e5484d}
-button[data-a="adj"][data-d="1"],button[data-sk][data-d="1"],button[data-dk][data-d="1"],button#bki,button[data-a="eplus"],button[data-a="eadd"]{--rc:#1a9d5c;--hc:color-mix(in srgb,#1a9d5c 55%,transparent);--hv:#1a9d5c}
+button[data-a="adj"][data-d="1"],button[data-sk][data-d="1"],button[data-dk][data-d="1"],button#bki,button#ppsave,button[data-a="eplus"],button[data-a="eadd"]{--rc:#1a9d5c;--hc:color-mix(in srgb,#1a9d5c 55%,transparent);--hv:#1a9d5c}
 button[data-a="eadd"]{--rc:#1a9d5c!important;--hc:color-mix(in srgb,#1a9d5c 55%,transparent)!important;--hv:#1a9d5c!important}
 button[data-a="adj"][data-k="nmb"][data-d="1"],button[data-a="adj"][data-k="ascb"][data-d="1"],button[data-a="adj"][data-k="lub"][data-d="1"]{--rc:#2f8fff;--hc:color-mix(in srgb,#2f8fff 55%,transparent);--hv:#2f8fff}
 /*TEMP120*/button[data-a="espend"][data-t]{--rc:#e8890c;--hc:color-mix(in srgb,#e8890c 55%,transparent);--hv:#e8890c}
@@ -622,10 +617,19 @@ button.rfs-ok:hover:not(:disabled),button.rfs-no:hover:not(:disabled),button.g.r
 .ppcard{position:relative}.ppcrown{position:absolute;top:-13px;left:-11px;width:27px;height:27px;stroke:var(--card);stroke-width:1.5;stroke-linejoin:round;paint-order:stroke;transform:rotate(-14deg);pointer-events:none}
 .ppcrown.gold{fill:#f5b301}.ppcrown.silver{fill:#aab5c2}
 #ppmodal .ppbox select{width:100%}
+.pphd{display:flex;align-items:center;justify-content:space-between}#ppcan{width:32px;height:32px;min-height:0;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;flex:none}#ppcan svg{width:16px;height:16px;margin:0}
 .ppnrow{display:flex;align-items:baseline;min-width:0}.ppnrow .ppname{flex:0 1 auto;min-width:0}
 .ppnote{position:relative;flex:none;margin-left:1px;padding:0 2px;color:#f5b301;font-size:1.3rem;font-weight:700;line-height:1;cursor:help;outline-offset:1px}
 .ppnote::after{content:attr(data-note);display:none;position:absolute;left:-6px;top:100%;z-index:30;width:max-content;max-width:min(240px,70vw);padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);box-shadow:0 4px 14px rgba(0,0,0,.35);font-size:.85rem;font-weight:400;line-height:1.3;white-space:normal;text-align:left;pointer-events:none}
 .ppnote:hover::after,.ppnote:focus::after{display:block}
+.ppmode{display:inline-flex;--sl:16px;--g:3px}
+.ppmode button{border:0!important;min-width:92px;font-weight:700;color:var(--tx);outline-offset:-4px}
+#ppm0{--rc:var(--ac);border-radius:8px 0 0 8px;padding-right:calc(var(--sl) + 8px);clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+#ppm1{--rc:#8161ec;border-radius:0 8px 8px 0;padding-left:calc(var(--sl) + 8px);margin-left:calc(var(--g) - var(--sl));clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
+#ppm0,#ppm1{background:color-mix(in srgb,var(--rc) 16%,transparent)!important}
+#ppm0:hover:not(:disabled),#ppm1:hover:not(:disabled){background:color-mix(in srgb,var(--rc) 34%,transparent)!important}
+#ppm0[aria-pressed="true"],#ppm0[aria-pressed="true"]:hover:not(:disabled){background:var(--ac)!important;color:#fff}
+#ppm1[aria-pressed="true"],#ppm1[aria-pressed="true"]:hover:not(:disabled){background:#8161ec!important;color:#fff}
 /*SKIN-END*/
 </style>
 </head>
@@ -1069,22 +1073,22 @@ button.rfs-ok:hover:not(:disabled),button.rfs-no:hover:not(:disabled),button.g.r
   </div>
 </main>
 <main id="pg-party" hidden>
-  <div class="top"><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><h1 id="pptitle">Party Planner</h1><div class="ppsw"><span id="ppl0">Party</span><button type="button" class="ppsws" id="ppforce" role="switch" aria-checked="false" aria-label="Raid Planner mode (Parties 1 and 2)" title="Switch between Party Planner (1 party) and Raid Planner (2 parties)"></button><span id="ppl1">Raid</span><span id="pphid" style="font-size:.8rem;margin-left:8px"></span></div></div></div>
+  <div class="top"><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><h1 id="pptitle">Party Planner</h1><span id="pphid" style="font-size:.8rem;color:var(--mu)"></span></div></div>
   <p class="sub">Drag a player onto another slot to swap. On touch, tap a player, then tap where it should go. Tap an empty slot to add a player, or the pencil to edit one. Saved in this browser.</p>
-  <div class="row" style="margin-bottom:12px"><button type="button" class="g" id="ppcopy"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Copy as text</button><button type="button" class="g" id="pprefresh"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg>Refresh combat power</button><button type="button" class="del" id="pprst"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Reset</button><span class="mu" id="ppmsg" style="font-size:.85rem"></span></div>
+  <div class="row" style="margin-bottom:12px"><div class="ppmode" role="group" aria-label="Planner mode"><button type="button" id="ppm0" title="Party Planner: 1 party">Party</button><button type="button" id="ppm1" title="Raid Planner: 2 parties">Raid</button></div><button type="button" class="g" id="ppcopy"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Copy as text</button><button type="button" class="g" id="pprefresh"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg>Refresh combat power</button><button type="button" class="del" id="pprst"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Reset</button><span class="mu" id="ppmsg" style="font-size:.85rem"></span></div>
   <div class="card" id="ppfind"><b>Find a character</b><div class="mu" style="font-size:.85rem">Looks up the class and combat power from the official character search and adds the character to the bench.</div>
     <div class="ppsrow"><input id="ppsn" placeholder="Character name" maxlength="30" autocomplete="off" aria-label="Character name"><select id="ppsr" aria-label="Region"></select><select id="ppsf" aria-label="Faction"><option value="e">Elyos</option><option value="a">Asmodian</option></select><select id="ppss" aria-label="Server"></select><button type="button" id="ppsgo"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search &amp; add to bench</button></div>
     <div class="mu" id="ppsm" style="margin-top:8px;font-size:.85rem"></div></div>
   <div class="ppgrid" id="ppgrid"></div>
   <div class="card ppbench"><h2>Bench</h2><div class="ppbg" id="ppbench"></div></div>
-  <dialog id="ppmodal"><div class="ppbox"><b id="ppmt">Player</b>
+  <dialog id="ppmodal"><div class="ppbox"><div class="pphd"><b id="ppmt">Player</b><button type="button" class="g" id="ppcan" aria-label="Exit" title="Exit"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <label>Name</label><input id="ppfn" maxlength="30">
     <label>Power (e.g. 211k)</label><input id="ppfp" maxlength="10">
     <label>Class</label><input id="ppfc" list="ppcl" maxlength="20">
     <label>Note (shows a * after the name)</label><input id="ppfno" maxlength="80" placeholder="Note">
-    <label>Raid role</label><select id="ppfl"><option value="0">None</option><option value="1">Shotcaller / raid leader (gold crown)</option><option value="2">Sub shotcaller (silver crown)</option></select>
+    <label>Raid role</label><select id="ppfl"><option value="0">None</option><option value="1">Main Shot Caller</option><option value="2">Sub Shot Caller</option></select>
     <datalist id="ppcl"><option>Templar<option>Gladiator<option>Ranger<option>Sorcerer<option>Spiritmaster<option>Chanter<option>Cleric<option>Assassin</datalist>
-    <div class="row" style="margin-top:16px;justify-content:flex-end"><button type="button" class="del" id="ppdel"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</button><button type="button" class="g" id="ppcan"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Cancel</button><button type="button" id="ppsave"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>Save</button></div></div></dialog>
+    <div class="row" style="margin-top:16px;justify-content:flex-end;gap:10px"><button type="button" id="ppsave"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>Save</button><button type="button" class="del" id="ppdel"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</button></div></div></dialog>
   <dialog id="pptxt"><b>Copy this</b><textarea id="ppout" readonly></textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button type="button" id="ppclose"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Close</button></div></dialog>
 </main>
 </div>
@@ -1591,7 +1595,7 @@ function fitBench(){let moved=false;{const b=S.slots.slice(B0).filter(Boolean);f
   while(S.slots.length<t)S.slots.push(null);S.slots.length=t;return moved||S.slots.length!==before}
 function vis(){return S.force?2:1}
 function render(){const flipB=flipSnap(),numB=window.numSnap?window.numSnap():null;if(fitBench())save();let h="";for(let n=0;n<vis();n++){const f=n*5;h+=`<div class="card ppp"><h2>Party ${n+1}</h2><div class="ppst">${stats(f)}</div>`;for(let i=f;i<f+5;i++)h+=slotH(i);h+=`<div class="ppfoot"><button type="button" class="g" data-ppclr="${n}"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>Clear party</button></div></div>`}$("ppgrid").innerHTML=h;let b="";for(let i=B0;i<S.slots.length;i++)b+=slotH(i);$("ppbench").innerHTML=b;
-  $("pptitle").textContent=S.force?"Raid Planner":"Party Planner";$("ppforce").setAttribute("aria-checked",S.force?"true":"false");$("ppl0").style.color=S.force?"":"var(--tx)";$("ppl1").style.color=S.force?"var(--tx)":"";
+  $("pptitle").textContent=S.force?"Raid Planner":"Party Planner";$("ppm0").setAttribute("aria-pressed",S.force?"false":"true");$("ppm1").setAttribute("aria-pressed",S.force?"true":"false");
   let hc=0;if(!S.force)for(let i=5;i<B0;i++)if(S.slots[i])hc++;$("pphid").textContent=hc?hc+" player"+(hc===1?"":"s")+" in Party 2 hidden":"";flipPlay(flipB);if(numB)window.numApply(numB)}
 function clearParty(n){let moved=0;armedD=null;for(let i=n*5;i<n*5+5;i++){const id=S.slots[i];if(!id)continue;let j=S.slots.indexOf(null,B0);if(j<0){S.slots.push(null);j=S.slots.length-1}S.slots[j]=id;S.slots[i]=null;moved++}sel=null;save();render()}
 function toBench(i){const id=S.slots[i];if(!id)return;armedD=null;let j=S.slots.indexOf(null,B0);if(j<0){S.slots.push(null);j=S.slots.length-1}S.slots[j]=id;S.slots[i]=null;sel=null;save();render()}
@@ -1712,7 +1716,7 @@ async function refreshAll(){
   save();render();rfSet(b,failed?"no":"ok",failed?"Some failed":"Refreshed");
   m.textContent="Checked "+ok+" player"+(ok===1?"":"s")+" ("+changed+" changed)"+(failed?", "+failed+" couldn't be updated":"")+(skipped?", "+skipped+" skipped (no game lookup info)":"")+"."}
 $("pprefresh").onclick=refreshAll;
-$("ppforce").onclick=()=>{S.force=!S.force;sel=null;armedD=null;save();render()};
+[["ppm0",false],["ppm1",true]].forEach(([id,f])=>$(id).onclick=()=>{if(S.force===f)return;S.force=f;sel=null;armedD=null;save();render()});
 {const m=$("ppmsg");let t;new MutationObserver(()=>{clearTimeout(t);if(m.textContent)t=setTimeout(()=>{m.textContent=""},6000)}).observe(m,{childList:true,characterData:true,subtree:true})}
 $("ppsgo").onclick=find;
 $("ppsn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();find()}});
