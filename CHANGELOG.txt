@@ -4,6 +4,17 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-15 (Player notes)
+--------------------------------
+- Party Planner: new Note field in the edit player dialog. A player with a note
+  gets a * after their name (hover it to read the note). Copy as text includes
+  the * and the note.
+- Party Planner: removed the dark line that showed under the gold and silver
+  crowns.
+- Party Planner: searching for a player who is already in the planner no longer
+  clears their crown or note.
+
+
 2026-12-15 (Raid role crowns)
 --------------------------------
 - Party Planner: new "Raid role" dropdown in the edit player dialog. Pick
