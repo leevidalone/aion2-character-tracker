@@ -4,6 +4,18 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-16 (Ranger Season 2, section links)
+-------------------------------------------
+- Class Information > Ranger: new "Season 2 (TBD)" section at the bottom, a
+  summary of the Season 2 starting guide (what changed, rotation, skill
+  levels, Arcana, and what is still to confirm for global). Hover or tap a
+  skill under Skill levels to see which specialties to take.
+- Ranger now has links to its own sections (Equipment, Genus Insight, Arcana,
+  Skills, Season 2) under it in the sidebar. The link for the section you are
+  reading is highlighted, with a line from Ranger down to it. On a phone they
+  show as small buttons.
+
+
 2026-12-15 (Refresh status icons)
 --------------------------------
 - Party Planner > Refresh combat power: each player now shows a spinning icon
