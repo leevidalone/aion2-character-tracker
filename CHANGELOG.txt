@@ -4,6 +4,12 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-16 (Season 2 intro)
+---------------------------
+- Class Information > Ranger > Season 2 (TBD): removed the intro line under the
+  heading.
+
+
 2026-12-16 (Ranger Season 2, section links)
 -------------------------------------------
 - Class Information > Ranger: new "Season 2 (TBD)" section at the bottom, a
