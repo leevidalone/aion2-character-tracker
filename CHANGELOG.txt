@@ -4,6 +4,23 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-17 (Brawler, patch notes)
+---------------------------------
+- New class page: Class Information > Brawler, with Skills (specialties, passives,
+  stigmas), Macro, Rotation and Combat details, plus sidebar links to each section.
+  Ranger is listed above Brawler.
+- Class icons now show next to Ranger and Brawler in the sidebar. New Brawler class
+  icon used in the Character Tracker and Party Planner.
+- Dec 16 patch notes: the 120 / 80 Odyle boost event is removed (no more orange
+  energy buttons or settings). Ascension Trial is now shared per server (3 per
+  server, tickets combined).
+- Entry requirements now use combat power instead of item level (new Combat Power
+  field next to Item Level). Transcendence Stage 3 and 4 are removed.
+- Ranger: the Season 1 sections are marked "Season 1, to be updated". Season 2 is
+  updated with the patch numbers and the new arcana sets; "Inspiration" is now
+  "Resonance".
+
+
 2026-12-16 (Season 2 intro)
 ---------------------------
 - Class Information > Ranger > Season 2 (TBD): removed the intro line under the
