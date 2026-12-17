@@ -4,6 +4,13 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-17 (Drag characters)
+----------------------------
+- Character Tracker: character cards can be dragged to reorder them. On a computer,
+  click, hold and move a card; on a phone, press and hold then drag. The order is
+  saved.
+
+
 2026-12-17 (Brawler, patch notes)
 ---------------------------------
 - New class page: Class Information > Brawler, with Skills (specialties, passives,
