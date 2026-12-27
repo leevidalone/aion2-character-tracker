@@ -4,6 +4,15 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-27 (Ranger Season 2)
+----------------------------
+- Ranger: the guide is now Season 2. Equipment, Genus Insight, Arcana and Skills
+  match the S2 End Game Ranger build, with a new keyboard setup, an auto buff macro
+  and Assault Smite as a 6th stigma (kept at Lv 5).
+- The Season 1 Ranger guide moved to Archived as "Ranger (Season 1)" and will not
+  be updated.
+
+
 2026-12-17 (Drag characters)
 ----------------------------
 - Character Tracker: character cards can be dragged to reorder them. On a computer,
