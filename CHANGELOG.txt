@@ -4,6 +4,13 @@ All data is stored only in each person's own browser (localStorage).
 Updating the site never resets anyone's saved characters.
 
 
+2026-12-27 (Brawler gear)
+-------------------------
+- Brawler: added Equipment, Genus Insight and Arcana sections, matching the Ranger
+  layout and taken from the Brawler build by Whelps.
+- Ranger and Brawler pages no longer scroll sideways on a phone.
+
+
 2026-12-27 (Ranger Season 2)
 ----------------------------
 - Ranger: the guide is now Season 2. Equipment, Genus Insight, Arcana and Skills
